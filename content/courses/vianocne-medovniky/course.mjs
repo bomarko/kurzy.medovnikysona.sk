@@ -167,7 +167,7 @@ export default {
     items: [
       {
         q: 'Ako sa ku kurzu dostanem po zaplatení?',
-        a: 'Hneď po zaplatení vám príde e-mail s prihlasovacími údajmi do členskej sekcie, kde nájdete všetky videá. Ak e-mail nevidíte, pozrite sa aj do priečinka so spamom alebo hromadnou poštou.',
+        a: 'Hneď po zaplatení vám príde e-mail s prihlasovacími údajmi do členskej sekcie, kde nájdete celý kurz. Ak e-mail nevidíte, pozrite sa aj do priečinka so spamom alebo hromadnou poštou.',
       },
       {
         q: 'Ako dlho budem mať ku kurzu prístup?',
