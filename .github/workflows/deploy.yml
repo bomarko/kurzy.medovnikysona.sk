@@ -1,0 +1,64 @@
+# Every push to main: build the site, publish it as a GitHub Release (site.zip + .sha256 + release.txt) and ask
+# the server to install it. Webglobe has no SSH for this hosting, so the server pulls the release itself
+# (deploy/_deploy.php). A Webglobe cron calls the same URL every 15 minutes as a fallback.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button: rebuild and redeploy main
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create releases; nothing else
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+      SITE_URL: https://kurzy.medovnikysona.sk
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build
+        run: npm run build
+
+      - name: Package
+        run: |
+          TAG="release-$(git rev-parse --short=12 HEAD)"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          (cd dist && zip -qr -X ../site.zip .)
+          sha256sum site.zip > site.zip.sha256
+          echo "$TAG" > release.txt
+          unzip -l site.zip | tail -1
+
+      - name: Publish release
+        run: |
+          gh release create "$TAG" --target "$GITHUB_SHA" --latest \
+            --title "$TAG" --notes "Built by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            site.zip site.zip.sha256 release.txt
+          # Keep the 10 newest releases
+          gh release list --limit 100 --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | startswith("release-"))] | sort_by(.createdAt) | reverse | .[10:] | .[].tagName' \
+            | while read -r tag; do gh release delete "$tag" --cleanup-tag --yes; done
+
+      - name: Install on the server
+        if: env.DEPLOY_KEY != ''
+        run: |
+          curl -fsS --retry 3 --retry-delay 10 --max-time 150 \
+            -H "X-Deploy-Key: $DEPLOY_KEY" "$SITE_URL/_deploy.php?release=$TAG"
+
+      - name: Check the live site
+        if: env.DEPLOY_KEY != ''
+        run: |
+          for path in / /vianocne-medovniky/; do
+            curl -fsS -o /dev/null -w "$path -> HTTP %{http_code}\n" "$SITE_URL$path"
+          done

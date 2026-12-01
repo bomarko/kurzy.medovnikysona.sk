@@ -1,0 +1,325 @@
+#!/usr/bin/env node
+// Builds the static site into ./dist. No npm dependencies, Node 20+.
+//
+//   node scripts/build.mjs
+//
+// Reads:  config.mjs, content/site.mjs, content/courses/<slug>/course.mjs
+// Writes: dist/index.html, dist/<slug>/index.html, dist/404.html, sitemap, assets
+
+import { readdirSync, existsSync, mkdirSync, rmSync, cpSync, writeFileSync, readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
+import { findVariants, imageSize } from './lib/images.mjs';
+import { layout, homePage, coursePage, notFoundPage } from './templates.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = join(ROOT, 'dist');
+const COURSES_DIR = join(ROOT, 'content', 'courses');
+const STATIC_DIR = join(ROOT, 'src', 'static');
+const PLACEHOLDER = /^[A-Z][A-Z0-9_]{3,}$/;
+
+const errors = [];
+const warnings = [];
+
+// Fresh import on every run (the dev server runs the build as a child process).
+const load = async (file) => (await import(pathToFileURL(file).href + `?t=${Date.now()}`)).default;
+
+const config = await load(join(ROOT, 'config.mjs'));
+const site = await load(join(ROOT, 'content', 'site.mjs'));
+
+// ---------------------------------------------------------------------------
+// Placeholders still left in config.mjs
+// ---------------------------------------------------------------------------
+(function findPlaceholders(obj, path) {
+  for (const [k, v] of Object.entries(obj)) {
+    const p = path ? `${path}.${k}` : k;
+    if (v && typeof v === 'object') findPlaceholders(v, p);
+    else if (typeof v === 'string' && PLACEHOLDER.test(v)) warnings.push(`config.mjs  ${p} = ${v}`);
+  }
+})(config, '');
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+function formatPrice(value) {
+  if (value === null || value === undefined || value === '') return '';
+  if (typeof value === 'string' && PLACEHOLDER.test(value)) return `${value} €`;
+  const n = Number(value);
+  if (Number.isNaN(n)) {
+    errors.push(`Price "${value}" is not a number. Use e.g. 49 or 39.90 in config.mjs.`);
+    return '';
+  }
+  const digits = Number.isInteger(n) ? 0 : 2;
+  return `${n.toLocaleString('sk-SK', { minimumFractionDigits: digits, maximumFractionDigits: digits })} €`;
+}
+
+function videoConfig(v = {}) {
+  const id = String(v.videoId || '');
+  if (!id || PLACEHOLDER.test(id)) return { ready: false };
+  if (v.provider === 'vimeo') {
+    return {
+      ready: true,
+      watchUrl: `https://vimeo.com/${id}`,
+      embedUrl: `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1&dnt=1`,
+    };
+  }
+  if (v.provider !== 'youtube') errors.push(`Unknown video provider "${v.provider}". Use "youtube" or "vimeo".`);
+  return {
+    ready: true,
+    watchUrl: `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`,
+  };
+}
+
+/** Replaces {{price}}, {{length}}, {{email}} in every string of an object. */
+function fillTokens(value, tokens) {
+  if (typeof value === 'string') return value.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : m));
+  if (Array.isArray(value)) return value.map((v) => fillTokens(v, tokens));
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillTokens(v, tokens)]));
+  }
+  return value;
+}
+
+function image(dir, url, name, where) {
+  const variants = findVariants(dir, name);
+  if (!variants.length) {
+    errors.push(`${where}: image "${name}" not found. Expected ${join(dir, `${name}-<width>.webp`)}`);
+    return { url, variants: [{ file: `${name}.webp`, width: 1, height: 1 }] };
+  }
+  return { url, variants };
+}
+
+function ogImage(file, path, alt, where) {
+  if (!existsSync(file)) {
+    errors.push(`${where}: share image not found: ${file}`);
+    return { path, width: 1200, height: 630, alt };
+  }
+  const { width, height } = imageSize(file);
+  if (width < 1200 || height < 600) warnings.push(`${where}: share image ${file} is ${width}x${height}, use 1200x630.`);
+  return { path, width, height, alt };
+}
+
+const hash = (file) => createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8);
+
+// ---------------------------------------------------------------------------
+// Courses
+// ---------------------------------------------------------------------------
+const courses = [];
+for (const slug of readdirSync(COURSES_DIR).sort()) {
+  if (slug.startsWith('_') || slug.startsWith('.')) continue; // _sablona-kurzu etc.
+  const dir = join(COURSES_DIR, slug);
+  const file = join(dir, 'course.mjs');
+  if (!existsSync(file)) continue;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+    errors.push(`Course folder "${slug}": use only lowercase letters, digits and hyphens (it becomes the URL).`);
+    continue;
+  }
+  const data = await load(file);
+  if (data.draft) {
+    console.log(`  skipped draft course: ${slug}`);
+    continue;
+  }
+  const cfg = config.courses?.[slug];
+  if (!cfg) {
+    errors.push(`Course "${slug}" has no settings block in config.mjs (courses['${slug}']).`);
+    continue;
+  }
+  for (const key of ['title', 'cardText', 'promise', 'images']) {
+    if (!data[key]) errors.push(`content/courses/${slug}/course.mjs: missing "${key}".`);
+  }
+
+  const price = formatPrice(cfg.priceEur);
+  const course = fillTokens(data, { price, length: cfg.length, email: config.site.email });
+  const imgDir = join(dir, 'images');
+  const imgUrl = `/${slug}/img/`;
+  const where = `content/courses/${slug}`;
+
+  courses.push({
+    ...course,
+    slug,
+    path: `/${slug}/`,
+    price,
+    priceBefore: cfg.priceBeforeEur ? formatPrice(cfg.priceBeforeEur) : '',
+    priceNumber: Number(cfg.priceEur),
+    checkoutUrl: cfg.checkoutUrl,
+    length: cfg.length,
+    videoConfig: videoConfig(cfg.video),
+    img: {
+      hero: image(imgDir, imgUrl, course.images.hero, where),
+      card: image(imgDir, imgUrl, course.images.card, where),
+      poster: image(imgDir, imgUrl, course.video?.poster || course.images.card, where),
+      gallery: (course.make?.gallery || []).map((g) => ({ ...image(imgDir, imgUrl, g.image, where), alt: g.alt })),
+    },
+    og: ogImage(join(imgDir, course.images.og), `${imgUrl}${course.images.og}`, course.title, where),
+    srcImgDir: imgDir,
+  });
+}
+courses.sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'sk'));
+for (const slug of Object.keys(config.courses || {})) {
+  if (!existsSync(join(COURSES_DIR, slug, 'course.mjs'))) {
+    warnings.push(`config.mjs has settings for "${slug}" but content/courses/${slug}/course.mjs does not exist.`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Fail early on content errors
+// ---------------------------------------------------------------------------
+if (errors.length) {
+  console.error('\nBuild failed:\n' + errors.map((e) => `  ✗ ${e}`).join('\n') + '\n');
+  process.exit(1);
+}
+
+// ---------------------------------------------------------------------------
+// Write output
+// ---------------------------------------------------------------------------
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(join(DIST, 'assets'), { recursive: true });
+cpSync(STATIC_DIR, DIST, { recursive: true });
+
+const css = readFileSync(join(ROOT, 'src', 'fonts.css'), 'utf8') + '\n' + readFileSync(join(ROOT, 'src', 'styles.css'), 'utf8');
+writeFileSync(join(DIST, 'assets', 'styles.css'), css);
+cpSync(join(ROOT, 'src', 'main.js'), join(DIST, 'assets', 'main.js'));
+const assets = {
+  css: `/assets/styles.css?v=${hash(join(DIST, 'assets', 'styles.css'))}`,
+  js: `/assets/main.js?v=${hash(join(DIST, 'assets', 'main.js'))}`,
+};
+
+const pages = [];
+function writePage(path, html) {
+  const out = path.endsWith('.html') ? join(DIST, path) : join(DIST, path, 'index.html');
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  pages.push({ path, out, html });
+}
+
+const staticImg = join(STATIC_DIR, 'img');
+const organization = {
+  '@type': 'Organization',
+  name: site.siteName,
+  url: config.site.mainSiteUrl,
+  logo: `${config.site.baseUrl}/icon-512.png`,
+};
+
+// Homepage
+writePage(
+  '/',
+  layout({
+    site,
+    config,
+    assets,
+    page: {
+      path: '/',
+      title: site.seo.title,
+      description: site.seo.description,
+      ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title, 'content/site.mjs'),
+    },
+    bodyClass: 'page-home',
+    body: homePage({
+      site,
+      config,
+      courses,
+      images: {
+        hero: image(staticImg, '/img/', site.hero.image, 'content/site.mjs'),
+        about: image(staticImg, '/img/', site.about.image, 'content/site.mjs'),
+      },
+    }),
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.siteName, url: config.site.baseUrl + '/', inLanguage: 'sk', publisher: organization }],
+  }),
+);
+
+// Course pages
+for (const c of courses) {
+  cpSync(c.srcImgDir, join(DIST, c.slug, 'img'), { recursive: true });
+  const courseLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: c.title,
+    description: c.seo?.description || c.promise,
+    url: `${config.site.baseUrl}${c.path}`,
+    inLanguage: 'sk',
+    image: `${config.site.baseUrl}${c.og.path}`,
+    provider: organization,
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', instructor: { '@type': 'Person', name: 'Soňa Višňovská' } },
+  };
+  if (!Number.isNaN(c.priceNumber)) {
+    courseLd.offers = { '@type': 'Offer', category: 'Paid', price: c.priceNumber, priceCurrency: 'EUR', url: `${config.site.baseUrl}${c.path}`, availability: 'https://schema.org/InStock' };
+  }
+  const faqLd = c.faq?.items?.length
+    ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+    : null;
+
+  writePage(
+    c.path,
+    layout({
+      site,
+      config,
+      assets,
+      page: {
+        path: c.path,
+        title: c.seo?.title || `${c.title} | ${site.siteName}`,
+        ogTitle: c.title,
+        description: c.seo?.description || c.promise,
+        ogImage: c.og,
+      },
+      bodyClass: 'page-course',
+      body: coursePage({ config, course: c }),
+      jsonLd: [courseLd, faqLd].filter(Boolean),
+    }),
+  );
+}
+
+// 404
+writePage(
+  '404.html',
+  layout({
+    site,
+    config,
+    assets,
+    page: {
+      path: '/404.html',
+      title: `Stránka sa nenašla | ${site.siteName}`,
+      description: site.seo.description,
+      ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title, 'content/site.mjs'),
+    },
+    body: notFoundPage(),
+  }).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"'),
+);
+
+// Sitemap + robots
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(
+  join(DIST, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['/', ...courses.map((c) => c.path)].map((p) => `  <url><loc>${config.site.baseUrl}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`,
+);
+writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${config.site.baseUrl}/sitemap.xml\n`);
+
+// ---------------------------------------------------------------------------
+// Copy rule: no en dash or em dash anywhere in the generated pages
+// ---------------------------------------------------------------------------
+const dashErrors = [];
+for (const p of pages) {
+  for (const m of p.html.matchAll(/[–—]/g)) {
+    dashErrors.push(`${p.path}: "...${p.html.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')}..."`);
+  }
+}
+if (dashErrors.length) {
+  console.error('\nBuild failed: en/em dashes found (use a comma, colon or a new sentence):\n' + dashErrors.map((e) => `  ✗ ${e}`).join('\n') + '\n');
+  process.exit(1);
+}
+
+// ---------------------------------------------------------------------------
+// Report
+// ---------------------------------------------------------------------------
+console.log(`Built ${pages.length} pages, ${courses.length} course(s) into dist/`);
+for (const p of pages) console.log(`  ${p.path}`);
+if (warnings.length) {
+  console.warn(`\n⚠ ${warnings.length} placeholder(s)/warning(s) still to fix:`);
+  for (const w of warnings) console.warn(`  • ${w}`);
+  console.warn('');
+}
