@@ -326,7 +326,7 @@ function videoEmbed(c) {
   if (!v.ready) {
     return `<div class="video video--soon">${poster}<p class="video__soon">Ukážka videa bude čoskoro</p></div>`;
   }
-  return `<div class="video">
+  return `<div class="video${v.vertical ? ' video--vertical' : ''}">
   <a class="video__play" href="${attr(v.watchUrl)}" data-embed="${attr(v.embedUrl)}" aria-label="Prehrať ukážku z kurzu ${attr(c.title)}">
     ${poster}
     <span class="video__icon" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M0 24a24 24 0 0 1 24-24h20a24 24 0 0 1 0 48H24A24 24 0 0 1 0 24z" fill="#242424" fill-opacity=".85"/><path d="M28 15l17 9-17 9z" fill="#fff"/></svg></span>

@@ -60,6 +60,7 @@ function videoConfig(v = {}) {
   if (v.provider === 'vimeo') {
     return {
       ready: true,
+      vertical: Boolean(v.vertical),
       watchUrl: `https://vimeo.com/${id}`,
       embedUrl: `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1&dnt=1`,
     };
@@ -67,7 +68,10 @@ function videoConfig(v = {}) {
   if (v.provider !== 'youtube') errors.push(`Unknown video provider "${v.provider}". Use "youtube" or "vimeo".`);
   return {
     ready: true,
-    watchUrl: `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`,
+    vertical: Boolean(v.vertical),
+    watchUrl: v.vertical
+      ? `https://www.youtube.com/shorts/${encodeURIComponent(id)}`
+      : `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`,
     embedUrl: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`,
   };
 }

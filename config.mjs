@@ -50,9 +50,10 @@ export default {
       priceBeforeEur: null,
 
       // Teaser video. provider: 'youtube' or 'vimeo'.
-      // videoId: for https://www.youtube.com/watch?v=AbC123 the ID is "AbC123",
-      // for https://vimeo.com/123456789 it is "123456789".
-      video: { provider: 'youtube', videoId: 'VIDEO_ID_KURZ01' },
+      // videoId: for https://www.youtube.com/watch?v=AbC123 or https://youtube.com/shorts/AbC123
+      // the ID is "AbC123", for https://vimeo.com/123456789 it is "123456789".
+      // vertical: true for upright videos (YouTube Shorts, Reels), false for widescreen.
+      video: { provider: 'youtube', videoId: 'Z240_Xp-F_Q', vertical: true },
 
       // Total length of the course videos as shown on the page, e.g. "2 hodiny 10 minút".
       length: '1 hodina 37 minút',
