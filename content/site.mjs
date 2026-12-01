@@ -9,7 +9,7 @@ export default {
     description:
       'Naučte sa zdobiť medovníky doma, vlastným tempom. Online videokurzy od Sone Višňovskej, aj pre úplných začiatočníkov. Doživotný prístup.',
     // 1200 x 630 px JPG in src/static/img/
-    ogImage: 'og-home.jpg', // TEMP IMAGE: replace with a branded share image
+    ogImage: 'og-home.jpg', // the finished set from the course
   },
 
   hero: {
@@ -35,8 +35,8 @@ export default {
   about: {
     overline: 'Kto vás bude učiť',
     title: 'O mne',
-    image: 'about', // TEMP IMAGE: a portrait photo of Soňa would work best here
-    imageAlt: 'Ruky držia vykrojené srdiečko z medovníkového cesta',
+    image: 'about', // from the course video
+    imageAlt: 'Soňa zdobí medovníkové srdiečko jemnou mriežkou',
     paragraphs: [
       'Volám sa Soňa Višňovská a zdobenie a pečenie medovníčkov je mojou srdcovkou.',
       'Na mojich kurzoch v Malom Čepčíne sa ma stále pýtate to isté: ako robím tie tenké linky, ako pripravím polevu, aby bola krásne hladká, a ako vylievam plochy. Nie každá sa však ku mne na kurz dostane. Preto som všetko, čo viem, nahrala do videí, aby ste sa to mohli naučiť aj vy, doma pri vlastnom stole.',

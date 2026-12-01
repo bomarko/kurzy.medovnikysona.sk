@@ -6,8 +6,6 @@
 //   {{price}}  {{length}}  {{email}}
 //
 // Images refer to files in ./images/ named "<name>-<width>.webp".
-// Lines marked "TEMP IMAGE" use photos from medovnikysona.sk and should be
-// replaced with photos from this course.
 
 export default {
   // Lower numbers are listed first on the homepage.
@@ -31,18 +29,18 @@ export default {
   },
 
   images: {
-    hero: 'hero', // TEMP IMAGE: replace with a wide photo of the finished Christmas set
-    heroAlt: 'Vajíčka, múka a med na drevenej doske v kuchyni',
-    card: 'card', // TEMP IMAGE: replace with a photo of the finished set (4:3)
-    cardAlt: 'Červeno biele vianočné medovníky zdobené vločkami',
-    og: 'og.jpg', // TEMP IMAGE: 1200 x 630 px JPG shown when the link is shared on Facebook
+    hero: 'hero', // the finished set from the course
+    heroAlt: 'Vianočná sada medovníkov s bielou polevou na tanieri: medvedík, guľa, stromček, korčuľa, rukavička, hviezda, srdiečka a zvonček',
+    card: 'card',
+    cardAlt: 'Vianočná sada medovníkov s bielou polevou na tanieri',
+    og: 'og.jpg', // 1200 x 630 px JPG shown when the link is shared on Facebook
   },
 
   video: {
     overline: 'Pozrite sa',
     title: 'Ukážka z kurzu',
     // Poster shown before the video is played (an image name from ./images/).
-    poster: 'card',
+    poster: 'poster',
     quote:
       'Dievčatá, nepotrebujete nič iné, len čas, dobrú náladu a chuť naučiť sa niečo nové. A keď sa to nepodarí na prvýkrát, podarí sa na druhýkrát.',
   },
@@ -93,17 +91,14 @@ export default {
   make: {
     overline: 'Vaša vianočná sada',
     title: 'Čo vytvoríte',
-    text: 'Spolu nazdobíme celú vianočnú sadu: zvonček, srdiečka, vianočnú guľu, stromček, korčuľu, rukavičku a medvedíka.',
-    // TEMP IMAGES: all gallery photos come from the medovnikysona.sk gallery.
-    // Replace them with photos of the set from this course (bell, hearts,
-    // bauble, tree, skate, mitten, teddy bear).
+    text: 'Spolu nazdobíme celú vianočnú sadu: zvonček, srdiečka, vianočnú guľu, stromček, korčuľu, rukavičku, hviezdu a medvedíka.',
     gallery: [
-      { image: 'gallery-1', alt: 'Krabička plná červeno bielych vianočných medovníkov: srdiečka, zvončeky, rukavičky, domček a korčuľa' },
-      { image: 'gallery-2', alt: 'Vianočné medovníky v sivých a červených tónoch: vločka, srdiečka, zvonček, korčuľa a domček' },
-      { image: 'gallery-3', alt: 'Červené medovníky s bielymi vločkami: čiapka, rukavička, domček a hviezda' },
-      { image: 'gallery-4', alt: 'Medovníkové korčule v pastelových farbách s jemnými bielymi detailmi' },
-      { image: 'gallery-5', alt: 'Medovníkové vianočné gule a srdce s čipkovým zdobením na zavesenie' },
-      { image: 'gallery-6', alt: 'Červené a biele medovníkové srdiečka v prútenom venčeku' },
+      { image: 'gallery-1', alt: 'Medovníková hviezda s bielou polevou a jemnou snehovou vločkou v strede' },
+      { image: 'gallery-2', alt: 'Detail čipkového mriežkového vzoru na medovníkovom zvončeku a srdiečku' },
+      { image: 'gallery-3', alt: 'Medovníkový medvedík s čiapkou, očkami a mašličkou' },
+      { image: 'gallery-4', alt: 'Medovníkový stromček s priesvitným ľadovým efektom a vločkou' },
+      { image: 'gallery-5', alt: 'Medovníková korčuľa so šnúrkami a jemným ľadovým efektom' },
+      { image: 'gallery-6', alt: 'Medovníková rukavička s bielou polevou a vločkou v strede' },
     ],
   },
 

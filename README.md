@@ -125,14 +125,7 @@ Example: a course "Veľkonočné medovníky" at `/velkonocne-medovniky/`.
 - `npm run images` needs `cwebp` (macOS: `brew install webp`). It's only needed on your computer, not for deploys. You can also convert images at squoosh.app and name them `<name>-<width>.webp`.
 - cwebp ignores the rotation flag of phone photos. If a photo comes out sideways, rotate and save it in Photos/Preview first.
 - Images are never upscaled. Small source photos give a single width.
-- **Temporary images** (taken from medovnikysona.sk, marked `TEMP IMAGE` in the code) that you should replace:
-  - `content/courses/vianocne-medovniky/images/hero-*.webp`: kitchen shot with eggs and flour. Replace with a wide photo of the finished Christmas set.
-  - `content/courses/vianocne-medovniky/images/card-500.webp`: red Christmas cookies from the gallery. Replace with the finished course set.
-  - `content/courses/vianocne-medovniky/images/gallery-1…6-500.webp`: gallery photos (500 px). Replace with photos of the course set: bell, hearts, bauble, tree, skate, mitten, teddy bear.
-  - `content/courses/vianocne-medovniky/images/og.jpg`: collage of 4 gallery photos. Replace with a proper 1200 × 630 share image.
-  - `src/static/img/about-*.webp`: hands holding a heart. A portrait of Soňa would be better for "O mne".
-  - `src/static/img/og-home.jpg`: crop of the homepage hero.
-  - `src/static/img/home-hero-*.webp` (Soňa painting cookies) works well and can stay.
+- Course #1 images come from the course video stills (2026-12-01). The homepage hero (`src/static/img/home-hero-*`) is from medovnikysona.sk.
 
 ## Fonts
 

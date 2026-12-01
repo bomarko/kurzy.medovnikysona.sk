@@ -6,7 +6,7 @@
 // Reads:  config.mjs, content/site.mjs, content/courses/<slug>/course.mjs
 // Writes: dist/index.html, dist/<slug>/index.html, dist/404.html, sitemap, assets
 
-import { readdirSync, existsSync, mkdirSync, rmSync, cpSync, writeFileSync, readFileSync } from 'node:fs';
+import { readdirSync, existsSync, mkdirSync, rmSync, cpSync, writeFileSync, readFileSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -14,7 +14,10 @@ import { findVariants, imageSize } from './lib/images.mjs';
 import { layout, homePage, coursePage, notFoundPage, legalPage } from './templates.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
+const FINAL_DIST = join(ROOT, 'dist');
+// Build into a private temp folder and swap it in at the end, so two builds running at the same time
+// (e.g. the dev server and a manual build) can't corrupt each other or serve a half-built site.
+const DIST = join(ROOT, `.dist-tmp-${process.pid}`);
 const COURSES_DIR = join(ROOT, 'content', 'courses');
 const STATIC_DIR = join(ROOT, 'src', 'static');
 const PLACEHOLDER = /^[A-Z][A-Z0-9_]{3,}$/;
@@ -355,9 +358,31 @@ for (const p of pages) {
   }
 }
 if (dashErrors.length) {
+  rmSync(DIST, { recursive: true, force: true });
   console.error('\nBuild failed: en/em dashes found (use a comma, colon or a new sentence):\n' + dashErrors.map((e) => `  ✗ ${e}`).join('\n') + '\n');
   process.exit(1);
 }
+
+// ---------------------------------------------------------------------------
+// Swap the finished build into place
+// ---------------------------------------------------------------------------
+const OLD = join(ROOT, `.dist-old-${process.pid}`);
+for (let attempt = 1; ; attempt++) {
+  try {
+    if (existsSync(FINAL_DIST)) renameSync(FINAL_DIST, OLD);
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw e; // another build moved it away first: fine
+  }
+  try {
+    renameSync(DIST, FINAL_DIST);
+    break;
+  } catch (e) {
+    // another build put its dist/ in place in between: move it aside again and retry
+    if (attempt >= 10 || !['ENOTEMPTY', 'EEXIST'].includes(e.code)) throw e;
+    rmSync(OLD, { recursive: true, force: true });
+  }
+}
+rmSync(OLD, { recursive: true, force: true });
 
 // ---------------------------------------------------------------------------
 // Report
