@@ -70,6 +70,7 @@ Useful URLs (replace KEY):
 
 ### One-time setup
 1. **Webglobe → Subdomény:** `kurzy`, typ *do adresára*, adresár `_sub/kurzy`, PHP *Predvolené*, .htaccess on, HTTP→HTTPS *Áno*, web server *Apache*. (Done 2026-12-01.)
+   **SSL certifikát → Nový → Let's Encrypt → `kurzy.medovnikysona.sk`** (not the main domain). Without it the server shows Webglobe's generic `*.nameserver.sk` certificate: browsers warn and the GitHub deploy step fails. It renews automatically. Leave "Vynútiť presmerovanie http na https" (domain-wide) unchecked. (Done 2026-12-01.)
 2. **GitHub:** create the empty public repo `bomarko/kurzy.medovnikysona.sk` and push this folder (`git push -u origin main`). The first run only builds the release; there's no key yet.
 3. **Deploy key:** run `node scripts/prepare-deploy.mjs`. It writes `~/Desktop/kurzy-upload/_deploy.php` and `~/Desktop/kurzy-deploy-key.txt` (the key and the exact next steps). Store the key in your password manager.
 4. **GitHub secret:** repo → Settings → Secrets and variables → Actions → `DEPLOY_KEY` = the key.
