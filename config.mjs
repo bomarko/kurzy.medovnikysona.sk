@@ -19,7 +19,7 @@ export default {
     baseUrl: 'https://kurzy.medovnikysona.sk',
 
     // Contact email shown in the footer (the main site uses info@medovnikysona.sk).
-    email: 'CONTACT_EMAIL',
+    email: 'info@medovnikysona.sk',
 
     // Full profile URLs, e.g. https://www.instagram.com/medovnikysona/
     instagramUrl: 'INSTAGRAM_URL',
