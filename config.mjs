@@ -22,8 +22,8 @@ export default {
     email: 'info@medovnikysona.sk',
 
     // Full profile URLs, e.g. https://www.instagram.com/medovnikysona/
-    instagramUrl: 'INSTAGRAM_URL',
-    facebookUrl: 'FACEBOOK_URL',
+    instagramUrl: 'https://www.instagram.com/medovnikysona/',
+    facebookUrl: 'https://www.facebook.com/medovnikysona',
 
     // Legal pages hosted on systeme.io.
     termsUrl: 'SYSTEME_TERMS_URL', // Obchodné podmienky
@@ -55,7 +55,7 @@ export default {
       video: { provider: 'youtube', videoId: 'VIDEO_ID_KURZ01' },
 
       // Total length of the course videos as shown on the page, e.g. "2 hodiny 10 minút".
-      length: 'COURSE_LENGTH_KURZ01',
+      length: '1 hodina 37 minút',
     },
   },
 };
