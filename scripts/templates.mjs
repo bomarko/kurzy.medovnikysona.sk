@@ -147,6 +147,7 @@ function footer({ site, config }) {
   </div>
   <div class="container site-footer__bottom">
     <p>© ${year} <a href="${attr(s.mainSiteUrl)}">${esc(f.mainSiteText)}</a>, Soňa Višňovská</p>
+    ${f.copyrightNotice ? `<p class="site-footer__legal">${esc(f.copyrightNotice)}</p>` : ''}
   </div>
 </footer>`;
 }

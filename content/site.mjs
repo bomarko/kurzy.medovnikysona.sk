@@ -52,5 +52,7 @@ export default {
     mainSiteText: 'Medovníky Soňa',
     termsText: 'Obchodné podmienky',
     privacyText: 'Ochrana osobných údajov',
+    copyrightNotice:
+      'Texty, fotografie a videá sú autorským dielom Sone Višňovskej. Ich kopírovanie a šírenie bez súhlasu nie je dovolené.',
   },
 };
