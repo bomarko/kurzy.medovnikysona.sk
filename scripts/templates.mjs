@@ -207,10 +207,16 @@ function courseCard(c) {
   <div class="card__body">
     <h3 class="card__title"><a href="${c.path}">${esc(c.title)}</a></h3>
     <p class="card__text">${esc(c.cardText)}</p>
-    ${priceHtml(c, 'price price--card')}
+    ${cardMeta(c)}
     <a class="btn btn--outline" href="${c.path}" aria-label="Viac o kurze ${attr(c.title)}">Viac o kurze</a>
   </div>
 </li>`;
+}
+
+// The card shows the course length (from the "Dĺžka" info item), not the price.
+function cardMeta(c) {
+  const len = c.info?.items?.find((i) => i.label === 'Dĺžka')?.value || c.length;
+  return len ? `<p class="card__meta">${esc(len)}</p>` : '';
 }
 
 // ---------------------------------------------------------------------------
@@ -230,6 +236,12 @@ export function coursePage({ config, course: c }) {
     </div>
     <a class="hero__more" href="#ukazka">Pozrieť ukážku</a>
   </div>
+</section>
+
+<section class="facts" aria-label="${attr(c.info.title)}">
+  <dl class="container facts__list">
+    ${join(c.info.items, (i) => `<div><dt>${esc(i.label)}</dt><dd>${esc(i.value)}</dd></div>`)}
+  </dl>
 </section>
 
 <section class="section" id="ukazka" aria-labelledby="ukazka-title">
@@ -282,16 +294,7 @@ export function coursePage({ config, course: c }) {
   </div>
 </section>
 
-<section class="section section--cream" aria-labelledby="info-title">
-  <div class="container">
-    ${heading(c.info, { id: 'info-title' })}
-    <dl class="info">
-      ${join(c.info.items, (i) => `<div><dt>${esc(i.label)}</dt><dd>${esc(i.value)}</dd></div>`)}
-    </dl>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="faq-title">
+<section class="section section--cream" aria-labelledby="faq-title">
   <div class="container container--narrow">
     ${heading(c.faq, { id: 'faq-title' })}
     <div class="faq">
