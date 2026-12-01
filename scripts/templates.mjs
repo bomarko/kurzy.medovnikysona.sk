@@ -350,3 +350,27 @@ export function notFoundPage() {
   </div>
 </section>`;
 }
+
+// ---------------------------------------------------------------------------
+// Legal pages (content/legal/*.mjs)
+// ---------------------------------------------------------------------------
+export function legalPage(doc) {
+  const list = (items) => (items?.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
+  const paras = (ps) => (ps || []).map((p) => `<p>${esc(p)}</p>`).join('\n');
+  return `
+<section class="section legal">
+  <div class="container container--narrow">
+    <header class="section-head">
+      <p class="overline">Platné od ${esc(doc.updated)}</p>
+      <h1>${esc(doc.title)}</h1>
+    </header>
+    ${doc.draft ? '<p class="legal__draft">Návrh dokumentu. Znenie sa ešte môže zmeniť.</p>' : ''}
+    ${join(doc.sections, (s) => `<section class="legal__section">
+      <h2>${esc(s.heading)}</h2>
+      ${paras(s.paragraphs)}
+      ${list(s.items)}
+      ${paras(s.after)}
+    </section>`)}
+  </div>
+</section>`;
+}

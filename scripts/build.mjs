@@ -11,7 +11,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { findVariants, imageSize } from './lib/images.mjs';
-import { layout, homePage, coursePage, notFoundPage } from './templates.mjs';
+import { layout, homePage, coursePage, notFoundPage, legalPage } from './templates.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -274,6 +274,48 @@ for (const c of courses) {
   );
 }
 
+// Legal pages (content/legal/*.mjs), filled with the seller data from config.mjs
+const LEGAL_DIR = join(ROOT, 'content', 'legal');
+const seller = config.seller || {};
+const legalTokens = {
+  seller: [seller.name, seller.businessName].filter(Boolean).join(', '),
+  address: seller.address,
+  ico: seller.ico,
+  dic: seller.dic,
+  vat: seller.icDph ? `IČ DPH: ${seller.icDph}` : 'nie je platiteľom DPH',
+  register: seller.register,
+  phone: seller.phone,
+  email: config.site.email,
+  soi: seller.soiInspectorate,
+  payment: seller.paymentMethods,
+  site: config.site.baseUrl.replace(/^https?:\/\//, ''),
+};
+const legalPaths = [];
+if (existsSync(LEGAL_DIR)) {
+  for (const f of readdirSync(LEGAL_DIR).filter((x) => x.endsWith('.mjs')).sort()) {
+    const raw = await load(join(LEGAL_DIR, f));
+    const doc = fillTokens(raw, { ...legalTokens, updated: raw.updated });
+    const path = `/${doc.slug}/`;
+    if (doc.draft) warnings.push(`content/legal/${f}: still a draft (draft: true). Review it, then set draft: false.`);
+    else legalPaths.push(path);
+    let html = layout({
+      site,
+      config,
+      assets,
+      page: {
+        path,
+        title: `${doc.title} | ${site.siteName}`,
+        description: doc.description,
+        ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title, 'content/site.mjs'),
+      },
+      bodyClass: 'page-legal',
+      body: legalPage(doc),
+    });
+    if (doc.draft) html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
+    writePage(path, html);
+  }
+}
+
 // 404
 writePage(
   '404.html',
@@ -297,7 +339,7 @@ writeFileSync(
   join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', ...courses.map((c) => c.path)].map((p) => `  <url><loc>${config.site.baseUrl}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['/', ...courses.map((c) => c.path), ...legalPaths].map((p) => `  <url><loc>${config.site.baseUrl}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `,
 );

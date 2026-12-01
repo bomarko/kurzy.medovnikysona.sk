@@ -84,6 +84,12 @@ Useful URLs (replace KEY):
 
 Open `config.mjs` and replace every `CAPITALS_WITH_UNDERSCORES` value. Run `npm run build` to see what is still missing.
 
+## Legal pages
+
+`/obchodne-podmienky/` and `/ochrana-osobnych-udajov/` are generated from `content/legal/*.mjs`, filled with the seller data in `config.mjs` (`seller`). While a document has `draft: true` it shows a "Návrh" note, is marked noindex and left out of the sitemap. Review the text, then set `draft: false`.
+
+The 14-day withdrawal right for the course is excluded under § 19 ods. 1 písm. m) of zákon č. 108/2024 Z. z. **only if the systeme.io checkout collects the buyer's explicit consent and declaration, and the order confirmation email confirms it** (see the checkbox and email texts in the terms, section 7). Link both checkout checkboxes to the pages above.
+
 ## Add a new course (step by step)
 
 Example: a course "Veľkonočné medovníky" at `/velkonocne-medovniky/`.
