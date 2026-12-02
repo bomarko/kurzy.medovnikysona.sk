@@ -36,6 +36,10 @@ export default {
     og: 'og.jpg', // 1200 x 630 px JPG shown when the link is shared on Facebook
   },
 
+  // Short pre-contract information under the "Kúpiť kurz" buttons (required by consumer law).
+  buyNote:
+    'Kurz sa sprístupní ihneď po zaplatení. Pri objednávke súhlasíte so sprístupnením pred uplynutím 14-dňovej lehoty, čím strácate právo na odstúpenie od zmluvy. Prístup je časovo neobmedzený.',
+
   video: {
     overline: 'Pozrite sa',
     title: 'Ukážka z kurzu',
@@ -48,6 +52,13 @@ export default {
   learn: {
     overline: 'Krok za krokom',
     title: 'Čo sa naučíte',
+    // Photos from the course shown under the list (image names from ./images/).
+    photos: [
+      { image: 'learn-1', alt: 'Soňa ťahá jemnú mriežku na medovníkovom srdiečku' },
+      { image: 'learn-2', alt: 'Soňa maľuje štetcom priesvitný ľadový efekt na medovník' },
+      { image: 'learn-3', alt: 'Zdobenie čipkového vzoru na medovníkovom zvončeku' },
+      { image: 'learn-4', alt: 'Snehová vločka zo zdobiaceho vrecúška na medovníkovej rukavičke' },
+    ],
     items: [
       {
         title: 'Základná bielková poleva',
@@ -162,7 +173,11 @@ export default {
     items: [
       {
         q: 'Ako sa ku kurzu dostanem po zaplatení?',
-        a: 'Hneď po zaplatení vám príde e-mail s prihlasovacími údajmi do členskej sekcie, kde nájdete celý kurz. Ak e-mail nevidíte, pozrite sa aj do priečinka so spamom alebo hromadnou poštou.',
+        a: 'Hneď po zaplatení vám prídu dva e-maily: odkaz na nastavenie hesla do členskej sekcie, kde nájdete celý kurz, a potvrdenie objednávky. Nikde sa nemusíte registrovať, prihlasovacím menom je e-mail, ktorý zadáte pri objednávke.',
+      },
+      {
+        q: 'Čo ak mi e-mail nepríde alebo zabudnem heslo?',
+        a: 'Ak e-mail nevidíte, pozrite sa do priečinka so spamom alebo hromadnou poštou. Ak ani do 24 hodín nepríde, napíšte mi na {{email}} a prístup vám pošlem. Zabudnuté heslo si obnovíte sami cez odkaz na zabudnuté heslo na prihlasovacej stránke.',
       },
       {
         q: 'Ako dlho budem mať ku kurzu prístup?',
@@ -179,6 +194,10 @@ export default {
       {
         q: 'Dostanem faktúru?',
         a: 'Áno. Faktúru dostanete automaticky e-mailom po zaplatení.',
+      },
+      {
+        q: 'Môžem kurz vrátiť?',
+        a: 'Kurz sa sprístupní hneď po zaplatení, preto pri objednávke súhlasíte s tým, že strácate právo odstúpiť od zmluvy do 14 dní. Ak by ste však mali s kurzom akýkoľvek problém, napíšte mi a spolu ho vyriešime.',
       },
     ],
     contactText: 'Neodpovedala som na vašu otázku? Napíšte mi na',

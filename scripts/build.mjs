@@ -11,7 +11,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { findVariants, imageSize } from './lib/images.mjs';
-import { layout, homePage, coursePage, notFoundPage, legalPage } from './templates.mjs';
+import { writeSnippets } from './systeme-snippets.mjs';
+import { layout, homePage, coursePage, notFoundPage, legalPage, withdrawalPage, withdrawalResultPage, sellerLine } from './templates.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FINAL_DIST = join(ROOT, 'dist');
@@ -158,6 +159,7 @@ for (const slug of readdirSync(COURSES_DIR).sort()) {
       card: image(imgDir, imgUrl, course.images.card, where),
       poster: image(imgDir, imgUrl, course.video?.poster || course.images.card, where),
       gallery: (course.make?.gallery || []).map((g) => ({ ...image(imgDir, imgUrl, g.image, where), alt: g.alt })),
+      learn: (course.learn?.photos || []).map((g) => ({ ...image(imgDir, imgUrl, g.image, where), alt: g.alt })),
     },
     og: ogImage(join(imgDir, course.images.og), `${imgUrl}${course.images.og}`, course.title, where),
     srcImgDir: imgDir,
@@ -285,19 +287,25 @@ const legalTokens = {
   address: seller.address,
   ico: seller.ico,
   dic: seller.dic,
-  vat: seller.icDph ? `IČ DPH: ${seller.icDph}` : 'nie je platiteľom DPH',
-  register: seller.register,
+  vat: seller.icDph ? `IČ DPH: ${seller.icDph}` : 'predávajúca nie je platiteľkou DPH',
+  registerOffice: seller.registerOffice,
+  registerNumber: seller.registerNumber,
   phone: seller.phone,
   email: config.site.email,
-  soi: seller.soiInspectorate,
-  payment: seller.paymentMethods,
+  soiRegion: seller.soiRegion,
+  soiAddress: seller.soiAddress,
+  effective: seller.legalEffectiveDate,
   site: config.site.baseUrl.replace(/^https?:\/\//, ''),
+  termsUrl: config.site.termsUrl,
+  privacyUrl: config.site.privacyUrl,
+  formUrl: config.site.withdrawalFormUrl,
+  onlineUrl: config.site.withdrawalOnlineUrl,
 };
 const legalPaths = [];
 if (existsSync(LEGAL_DIR)) {
   for (const f of readdirSync(LEGAL_DIR).filter((x) => x.endsWith('.mjs')).sort()) {
     const raw = await load(join(LEGAL_DIR, f));
-    const doc = fillTokens(raw, { ...legalTokens, updated: raw.updated });
+    const doc = fillTokens(raw, legalTokens);
     const path = `/${doc.slug}/`;
     if (doc.draft) warnings.push(`content/legal/${f}: still a draft (draft: true). Review it, then set draft: false.`);
     else legalPaths.push(path);
@@ -318,6 +326,54 @@ if (existsSync(LEGAL_DIR)) {
     writePage(path, html);
   }
 }
+
+// Online withdrawal: form page, result pages and the PHP handler
+const sharedOg = () => ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title, 'content/site.mjs');
+const noindex = (html) => html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
+const W = config.site.withdrawalOnlineUrl;
+writePage(
+  W,
+  layout({
+    site,
+    config,
+    assets,
+    page: { path: W, title: `Odstúpiť od zmluvy | ${site.siteName}`, description: 'Online formulár na odstúpenie od zmluvy o online kurze.', ogImage: sharedOg() },
+    bodyClass: 'page-legal',
+    body: withdrawalPage({ config, courses }),
+  }),
+);
+legalPaths.push(W);
+for (const [sub, ok] of [['odoslane', true], ['chyba', false]]) {
+  writePage(
+    `${W}${sub}/`,
+    noindex(
+      layout({
+        site,
+        config,
+        assets,
+        page: { path: `${W}${sub}/`, title: `Odstúpenie od zmluvy | ${site.siteName}`, description: 'Odstúpenie od zmluvy o online kurze.', ogImage: sharedOg() },
+        bodyClass: 'page-legal',
+        body: withdrawalResultPage({ config, ok }),
+      }),
+    ),
+  );
+}
+const phpConfig = JSON.stringify(
+  {
+    sellerEmail: config.site.email,
+    fromName: site.siteName,
+    seller: sellerLine(seller),
+    site: legalTokens.site,
+    courses: courses.map((c) => c.title),
+  },
+  null,
+  2,
+);
+if (phpConfig.includes('\nJSON')) throw new Error('PHP config would break the heredoc.');
+writeFileSync(
+  join(DIST, W, 'odoslat.php'),
+  readFileSync(join(ROOT, 'src', 'php', 'odstupenie.php'), 'utf8').replace('/*CONFIG_JSON*/', phpConfig),
+);
 
 // 404
 writePage(
@@ -383,6 +439,12 @@ for (let attempt = 1; ; attempt++) {
   }
 }
 rmSync(OLD, { recursive: true, force: true });
+
+// HTML snippets for the systeme.io order and thank-you pages (not part of the site)
+const snippetDir = writeSnippets({ root: ROOT, config, site, courses });
+for (const f of readdirSync(snippetDir)) {
+  if (/[–—]/.test(readFileSync(join(snippetDir, f), 'utf8'))) warnings.push(`systeme-snippets/${f}: contains an en/em dash.`);
+}
 
 // ---------------------------------------------------------------------------
 // Report

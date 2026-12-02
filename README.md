@@ -10,7 +10,7 @@ There is no backend, database or login.
 ## Project layout
 
 ```
-config.mjs                       ← ALL placeholders: checkout URLs, prices, video IDs, email, social + legal links
+config.mjs                       ← ALL placeholders: checkout URLs, prices, video IDs, email, seller data, legal links
 content/
   site.mjs                       ← homepage copy (hero, "O mne", footer texts)
   courses/
@@ -86,9 +86,29 @@ Open `config.mjs` and replace every `CAPITALS_WITH_UNDERSCORES` value. Run `npm 
 
 ## Legal pages
 
-`/obchodne-podmienky/` and `/ochrana-osobnych-udajov/` are generated from `content/legal/*.mjs`, filled with the seller data in `config.mjs` (`seller`). While a document has `draft: true` it shows a "Návrh" note, is marked noindex and left out of the sitemap. Review the text, then set `draft: false`.
+`/obchodne-podmienky/`, `/ochrana-osobnych-udajov/` and `/formular-na-odstupenie/` are generated from `content/legal/*.mjs`, filled with the seller data in `config.mjs` (`seller`). Legal texts support `**bold**` and `[link](/url/)`. While a document has `draft: true` it shows a "Návrh" note, is marked noindex and left out of the sitemap. Review the text, then set `draft: false`.
 
-The 14-day withdrawal right for the course is excluded under § 19 ods. 1 písm. m) of zákon č. 108/2024 Z. z. **only if the systeme.io checkout collects the buyer's explicit consent and declaration, and the order confirmation email confirms it** (see the checkbox and email texts in the terms, section 7). Link both checkout checkboxes to the pages above.
+### Online withdrawal ("Odstúpiť od zmluvy tu")
+
+`/odstupit-od-zmluvy/` is a small form (required by § 20a of the consumer protection act). It posts to `odstupit-od-zmluvy/odoslat.php`, built from `src/php/odstupenie.php`. The handler:
+
+- emails the notice to `site.email` (Reply-To is the consumer),
+- emails the consumer a confirmation with the content and the date and time of sending,
+- appends a line to `/home/html/medovnikysona.sk/kurzy-deploy/odstupenia.log` (outside the web root) as evidence,
+- redirects to `/odstupit-od-zmluvy/odoslane/` or `/chyba/`.
+
+Spam protection is a hidden honeypot field. No cookies or third-party scripts. To test locally without sending real emails:
+
+```sh
+npm run build
+KURZY_MAIL_TEST=/tmp/mails.txt php -S 127.0.0.1:8080 -t dist
+```
+
+After launch, send one real test from the live site and check that both emails arrive (and not in spam).
+
+## systeme.io snippets
+
+Every build also writes `systeme-snippets/order-page-<slug>.html` and `systeme-snippets/thank-you.html` from `config.mjs`. Each file has three marked parts (header with styles, content, footer) to paste into three systeme.io **Raw HTML** elements. Fonts load from this site (`.htaccess` allows `https://platby.medovnikysona.sk`). Re-paste after changing the price or the seller data.
 
 ## Add a new course (step by step)
 

@@ -52,6 +52,9 @@ export default {
     mainSiteText: 'Medovníky Soňa',
     termsText: 'Obchodné podmienky',
     privacyText: 'Ochrana osobných údajov',
+    withdrawalFormText: 'Formulár na odstúpenie od zmluvy',
+    // The exact wording "Odstúpiť od zmluvy tu" is required by consumer law (online withdrawal function).
+    withdrawalOnlineText: 'Odstúpiť od zmluvy tu',
     copyrightNotice:
       'Texty, fotografie a videá sú autorským dielom Sone Višňovskej. Ich kopírovanie a šírenie bez súhlasu nie je dovolené.',
   },

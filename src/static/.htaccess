@@ -1,9 +1,17 @@
-# Apache config for Webglobe hosting (static site, no PHP).
+# Apache config for Webglobe hosting. Static site; the only PHP is the online
+# withdrawal form handler (odstupit-od-zmluvy/odoslat.php) and _deploy.php.
 # Our own RewriteEngine also stops WordPress rewrite rules from a parent
 # folder being applied here.
 
 Options -Indexes
 DirectoryIndex index.html
+
+# Don't let the withdrawal handler's responses be cached
+<IfModule mod_headers.c>
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
 ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
@@ -30,6 +38,10 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   <FilesMatch "\.(html)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # The systeme.io order pages (platby.medovnikysona.sk) use our fonts
+  <FilesMatch "\.woff2$">
+    Header set Access-Control-Allow-Origin "https://platby.medovnikysona.sk"
   </FilesMatch>
   # CSS/JS are versioned (?v=hash), fonts never change
   <FilesMatch "\.(css|js|woff2)$">

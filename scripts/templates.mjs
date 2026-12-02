@@ -11,6 +11,18 @@ export const attr = esc;
 
 const join = (arr, fn) => arr.map(fn).join('\n');
 
+/** Escaped text with **bold** and [link](url). Used for the legal texts. */
+export function rich(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+}
+
+/** "Soňa Višňovská, SOVI ART, IČO 54267226, <address>" */
+export function sellerLine(seller = {}) {
+  return [seller.name, seller.businessName, seller.ico && `IČO ${seller.ico}`, seller.address].filter(Boolean).join(', ');
+}
+
 // ---------------------------------------------------------------------------
 // Responsive image
 // ---------------------------------------------------------------------------
@@ -33,10 +45,14 @@ function heading({ overline, title }, { level = 2, id = '', light = false } = {}
 </header>`;
 }
 
-function priceHtml(course, className = 'price') {
+function priceHtml(course, className = 'price', { note = false } = {}) {
   return `<p class="${className}">${
     course.priceBefore ? `<s aria-label="Pôvodná cena ${attr(course.priceBefore)}">${esc(course.priceBefore)}</s> ` : ''
-  }<span>${esc(course.price)}</span></p>`;
+  }<span>${esc(course.price)}</span>${note ? ' <small class="price__note">(konečná cena)</small>' : ''}</p>`;
+}
+
+function buyNote(course) {
+  return course.buyNote ? `<p class="buy-note">${esc(course.buyNote)}</p>` : '';
 }
 
 function buyButton(course, { light = false, label = 'Kúpiť kurz', className = '' } = {}) {
@@ -115,6 +131,7 @@ function header({ site, config }) {
 
 function footer({ site, config }) {
   const s = config.site;
+  const seller = sellerLine(config.seller);
   const f = site.footer;
   const year = new Date().getFullYear();
   return `<footer class="site-footer">
@@ -142,11 +159,14 @@ function footer({ site, config }) {
       <ul>
         <li><a href="${attr(s.termsUrl)}" rel="noopener">${esc(f.termsText)}</a></li>
         <li><a href="${attr(s.privacyUrl)}" rel="noopener">${esc(f.privacyText)}</a></li>
+        <li><a href="${attr(s.withdrawalFormUrl)}">${esc(f.withdrawalFormText)}</a></li>
+        <li><a href="${attr(s.withdrawalOnlineUrl)}">${esc(f.withdrawalOnlineText)}</a></li>
       </ul>
     </div>
   </div>
   <div class="container site-footer__bottom">
     <p>© ${year} <a href="${attr(s.mainSiteUrl)}">${esc(f.mainSiteText)}</a>, Soňa Višňovská</p>
+    ${seller ? `<p class="site-footer__legal">Predávajúca: ${esc(seller)}</p>` : ''}
     ${f.copyrightNotice ? `<p class="site-footer__legal">${esc(f.copyrightNotice)}</p>` : ''}
   </div>
 </footer>`;
@@ -231,9 +251,10 @@ export function coursePage({ config, course: c }) {
     <h1>${esc(c.title)}</h1>
     <p class="hero__text">${esc(c.promise)}</p>
     <div class="hero__buy" id="hero-buy">
-      ${priceHtml(c, 'price price--hero')}
+      ${priceHtml(c, 'price price--hero', { note: true })}
       ${buyButton(c, { light: true })}
     </div>
+    ${buyNote(c)}
     <a class="hero__more" href="#ukazka">Pozrieť ukážku</a>
   </div>
 </section>
@@ -258,6 +279,12 @@ export function coursePage({ config, course: c }) {
     <ol class="learn">
       ${join(c.learn.items, (it) => `<li><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`)}
     </ol>
+    ${c.img.learn?.length ? `<ul class="photo-strip">
+      ${join(c.img.learn, (g) => {
+        const big = g.variants[g.variants.length - 1];
+        return `<li><a href="${g.url}${big.file}" data-lightbox>${picture(g, { alt: g.alt, sizes: '(min-width: 900px) 25vw, 50vw' })}</a></li>`;
+      })}
+    </ul>` : ''}
   </div>
 </section>
 
@@ -309,8 +336,9 @@ export function coursePage({ config, course: c }) {
     ${heading(c.finalCta, { id: 'final-title', light: true })}
     <p class="lead">${esc(c.finalCta.text)}</p>
     <p class="final-cta__name">${esc(c.title)}</p>
-    ${priceHtml(c, 'price price--final')}
+    ${priceHtml(c, 'price price--final', { note: true })}
     ${buyButton(c, { light: true })}
+    ${buyNote(c)}
   </div>
 </section>
 
@@ -358,22 +386,98 @@ export function notFoundPage() {
 // Legal pages (content/legal/*.mjs)
 // ---------------------------------------------------------------------------
 export function legalPage(doc) {
-  const list = (items) => (items?.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
-  const paras = (ps) => (ps || []).map((p) => `<p>${esc(p)}</p>`).join('\n');
+  const para = (p) => `<p>${Array.isArray(p) ? p.map(rich).join('<br>') : rich(p)}</p>`;
+  const paras = (ps) => (ps || []).map(para).join('\n');
+  const list = (items) => (items?.length ? `<ul>${items.map((i) => `<li>${rich(i)}</li>`).join('')}</ul>` : '');
+  const fields = (fs) =>
+    fs?.length ? `<dl class="legal__fields">${fs.map((f) => `<div><dt>${esc(f)}:</dt><dd></dd></div>`).join('')}</dl>` : '';
   return `
 <section class="section legal">
   <div class="container container--narrow">
     <header class="section-head">
-      <p class="overline">Platné od ${esc(doc.updated)}</p>
+      <p class="overline">${esc(doc.overline || `Platné od ${doc.updated}`)}</p>
       <h1>${esc(doc.title)}</h1>
     </header>
     ${doc.draft ? '<p class="legal__draft">Návrh dokumentu. Znenie sa ešte môže zmeniť.</p>' : ''}
+    ${doc.printable ? '<p class="legal__print"><button class="btn btn--outline" type="button" onclick="window.print()">Vytlačiť formulár</button></p>' : ''}
     ${join(doc.sections, (s) => `<section class="legal__section">
-      <h2>${esc(s.heading)}</h2>
+      ${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}
       ${paras(s.paragraphs)}
       ${list(s.items)}
+      ${fields(s.fields)}
       ${paras(s.after)}
     </section>`)}
+  </div>
+</section>`;
+}
+
+// ---------------------------------------------------------------------------
+// Online withdrawal ("Odstúpiť od zmluvy tu"). The form posts to odoslat.php
+// (generated from src/php/odstupenie.php), which redirects to odoslane/ or chyba/.
+// ---------------------------------------------------------------------------
+export function withdrawalPage({ config, courses }) {
+  const s = config.site;
+  return `
+<section class="section legal withdraw">
+  <div class="container container--narrow">
+    <header class="section-head">
+      <p class="overline">Online formulár</p>
+      <h1>Odstúpiť od zmluvy</h1>
+    </header>
+    <p class="lead">Tu môžete odstúpiť od zmluvy o online kurze. Odstúpenie hneď pošleme predávajúcej a vám príde na e-mail potvrdenie s jeho obsahom, dátumom a časom odoslania.</p>
+    <p class="withdraw__note">Ak ste pri objednávke výslovne súhlasili so sprístupnením kurzu ihneď po zaplatení a kurz vám bol sprístupnený, právo na odstúpenie od zmluvy ste týmto súhlasom stratili (bod 8.2 <a href="${attr(s.termsUrl)}">obchodných podmienok</a>). Ak máte s kurzom technický problém, napíšte nám na <a href="mailto:${attr(s.email)}">${esc(s.email)}</a>, radi ho vyriešime.</p>
+
+    <form class="withdraw__form" method="post" action="${attr(s.withdrawalOnlineUrl)}odoslat.php">
+      <p class="withdraw__field">
+        <label for="w-name">Meno a priezvisko</label>
+        <input id="w-name" name="meno" type="text" autocomplete="name" required maxlength="120">
+      </p>
+      <p class="withdraw__field">
+        <label for="w-email">E-mail použitý pri objednávke</label>
+        <input id="w-email" name="email" type="email" autocomplete="email" required maxlength="200">
+        <span class="withdraw__hint">Na tento e-mail vám pošleme potvrdenie.</span>
+      </p>
+      <p class="withdraw__field">
+        <label for="w-course">Kurz</label>
+        <select id="w-course" name="kurz" required>
+          ${courses.length > 1 ? '<option value="">Vyberte kurz</option>' : ''}
+          ${join(courses, (c) => `<option>${esc(c.title)}</option>`)}
+        </select>
+      </p>
+      <p class="withdraw__field">
+        <label for="w-order">Číslo alebo dátum objednávky <span>(nepovinné)</span></label>
+        <input id="w-order" name="objednavka" type="text" maxlength="120">
+      </p>
+      <p class="withdraw__hp" aria-hidden="true">
+        <label for="w-web">Nevypĺňajte</label>
+        <input id="w-web" name="web" type="text" tabindex="-1" autocomplete="off">
+      </p>
+      <p class="withdraw__statement">Odoslaním oznamujem, že odstupujem od zmluvy o poskytnutí uvedeného online kurzu.</p>
+      <button class="btn" type="submit">Potvrdiť odstúpenie od zmluvy</button>
+    </form>
+
+    <p class="withdraw__alt">Odstúpenie môžete poslať aj e-mailom na <a href="mailto:${attr(s.email)}">${esc(s.email)}</a>, napríklad pomocou <a href="${attr(s.withdrawalFormUrl)}">vzorového formulára</a>. Spracúvanie údajov z formulára popisuje dokument <a href="${attr(s.privacyUrl)}">Ochrana osobných údajov</a>.</p>
+  </div>
+</section>`;
+}
+
+export function withdrawalResultPage({ config, ok }) {
+  const s = config.site;
+  const body = ok
+    ? `<p class="lead">Ďakujeme. Vaše odstúpenie od zmluvy sme prijali a poslali predávajúcej.</p>
+    <p>Na e-mail, ktorý ste zadali, sme vám poslali potvrdenie s obsahom odstúpenia a s dátumom a časom jeho odoslania. Ak ho nevidíte, pozrite sa aj do priečinka so spamom.</p>
+    <p>Ak vám vzniklo právo na vrátenie peňazí, vrátime vám ich do 14 dní rovnakým spôsobom, akým ste platili. Otázky posielajte na <a href="mailto:${attr(s.email)}">${esc(s.email)}</a>.</p>`
+    : `<p class="lead">Odstúpenie sa nám nepodarilo odoslať.</p>
+    <p>Skontrolujte, prosím, či ste vyplnili meno a platný e-mail, a <a href="${attr(s.withdrawalOnlineUrl)}">skúste to znova</a>. Ak to stále nepôjde, pošlite nám odstúpenie e-mailom na <a href="mailto:${attr(s.email)}">${esc(s.email)}</a>. Lehota je zachovaná, ak ho odošlete najneskôr v jej posledný deň.</p>`;
+  return `
+<section class="section legal">
+  <div class="container container--narrow">
+    <header class="section-head">
+      <p class="overline">Odstúpenie od zmluvy</p>
+      <h1>${ok ? 'Odstúpenie sme prijali' : 'Niečo sa pokazilo'}</h1>
+    </header>
+    ${body}
+    <p><a class="btn btn--outline" href="/">Späť na kurzy</a></p>
   </div>
 </section>`;
 }

@@ -5,8 +5,8 @@
 //  Values written in CAPITALS_WITH_UNDERSCORES are placeholders. The build
 //  prints a warning for every placeholder that is still left.
 //
-//  After editing, run `npm run build` (or just push to Git, Cloudflare Pages
-//  rebuilds automatically).
+//  After editing, run `npm run build` (or just push to GitHub, the site
+//  deploys automatically).
 // =============================================================================
 
 export default {
@@ -28,31 +28,34 @@ export default {
     // Legal pages (generated from content/legal/, filled with the seller data below).
     termsUrl: '/obchodne-podmienky/', // Obchodné podmienky
     privacyUrl: '/ochrana-osobnych-udajov/', // Ochrana osobných údajov
+    withdrawalFormUrl: '/formular-na-odstupenie/', // vzorový formulár (príloha OP)
+    withdrawalOnlineUrl: '/odstupit-od-zmluvy/', // online funkcia "Odstúpiť od zmluvy tu"
 
     // Main site.
     mainSiteUrl: 'https://medovnikysona.sk',
   },
 
   // ---------------------------------------------------------------------------
-  //  Seller (predávajúci) for the legal pages. Name, business name and IČO are
-  //  taken from medovnikysona.sk/kontakt: please confirm them.
+  //  Seller (predávajúca) for the footer, the legal pages and the withdrawal
+  //  form. Placeholders stay visible on the site until they are filled in.
   // ---------------------------------------------------------------------------
   seller: {
     name: 'Soňa Višňovská', // full name of the sole trader
     businessName: 'SOVI ART', // obchodné meno, if any (else null)
     ico: '54267226',
     address: 'SELLER_ADDRESS', // miesto podnikania, e.g. "Hlavná 1, 038 01 Malý Čepčín"
-    // Trade register entry, e.g. "Okresný úrad Martin, číslo živnostenského registra 550-12345"
-    register: 'SELLER_TRADE_REGISTER',
-    // DIČ (always) and IČ DPH (only if a VAT payer, else null)
     dic: 'SELLER_DIC',
-    icDph: null,
+    icDph: null, // IČ DPH only if she becomes a VAT payer, else null
+    // Živnostenský register: the Okresný úrad (just the town, e.g. "Martin") and the number
+    registerOffice: 'SELLER_TRADE_REGISTER_OFFICE',
+    registerNumber: 'SELLER_TRADE_REGISTER_NUMBER',
     phone: 'SELLER_PHONE', // the main site lists +421 949 251 166
-    // Slovenská obchodná inšpekcia: the regional inspectorate for the seller's address,
-    // e.g. "Inšpektorát SOI pre Žilinský kraj, Predmestská 71, P. O. Box B-89, 011 79 Žilina"
-    soiInspectorate: 'SOI_INSPECTORATE',
-    // Payment methods offered in the systeme.io checkout, e.g. "platobnou kartou (Stripe)"
-    paymentMethods: 'PAYMENT_METHODS',
+    // Slovenská obchodná inšpekcia for the region of the place of business (see soi.sk),
+    // e.g. soiRegion "Žilinský kraj", soiAddress "Predmestská 71, P. O. Box B-89, 011 79 Žilina"
+    soiRegion: 'SOI_KRAJ',
+    soiAddress: 'SOI_ADRESA',
+    // Date the terms and the privacy policy take effect (the launch day), e.g. "15. 12. 2026"
+    legalEffectiveDate: 'DATUM_UCINNOSTI',
   },
 
   // ---------------------------------------------------------------------------
@@ -61,8 +64,9 @@ export default {
   // ---------------------------------------------------------------------------
   courses: {
     'vianocne-medovniky': {
-      // systeme.io checkout page for this course (the "Kúpiť kurz" buttons).
-      checkoutUrl: 'SYSTEME_CHECKOUT_URL_KURZ01',
+      // systeme.io order page for this course (the "Kúpiť kurz" buttons).
+      // Works once the systeme.io funnel is published.
+      checkoutUrl: 'https://platby.medovnikysona.sk/vianocne-medovniky',
 
       // Price in euros as a number, e.g. 49 or 39.90. Shown as "49 €" / "39,90 €".
       priceEur: 80,
