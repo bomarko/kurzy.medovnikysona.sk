@@ -25,7 +25,7 @@ export default {
   seo: {
     title: 'Vianočné medovníky: online kurz zdobenia pre začiatočníkov | Medovníky Soňa',
     description:
-      'Naučte sa zdobiť vianočné medovníky doma so Soňou. Bielková poleva, tenké linky, mriežky, vylievanie plôch a hotová vianočná sada. Doživotný online prístup.',
+      'Naučte sa zdobiť vianočné medovníky doma so Soňou. Bielková poleva, tenké linky, mriežky, vylievanie plôch a hotová vianočná sada. Prístup zostáva na vašom účte.',
   },
 
   images: {
@@ -161,7 +161,7 @@ export default {
     title: 'Praktické informácie',
     items: [
       { label: 'Dĺžka', value: '{{length}} videa' },
-      { label: 'Prístup', value: 'Doživotný online prístup' },
+      { label: 'Prístup', value: 'Zostáva na vašom účte' },
       { label: 'Zariadenia', value: 'Mobil, tablet aj počítač' },
       { label: 'Jazyk', value: 'Slovenčina' },
     ],
@@ -181,7 +181,7 @@ export default {
       },
       {
         q: 'Ako dlho budem mať ku kurzu prístup?',
-        a: 'Prístup je doživotný. Ku kurzu sa môžete vracať kedykoľvek, napríklad každý rok pred Vianocami.',
+        a: 'Prístup zostáva na vašom účte a môžete sa k nemu kedykoľvek vrátiť, napríklad každý rok pred Vianocami.',
       },
       {
         q: 'Môžem kurz pozerať na mobile?',

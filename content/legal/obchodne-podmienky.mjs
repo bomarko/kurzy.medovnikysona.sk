@@ -78,7 +78,7 @@ export default {
       heading: '7. Dodanie, používateľský účet a prístup ku kurzu',
       paragraphs: [
         '7.1 Kurz sa sprístupní automaticky, bezodkladne po prijatí platby. Na e-mailovú adresu uvedenú v objednávke dostane kupujúci odkaz na nastavenie hesla do členskej sekcie platformy systeme.io, kde kurz nájde. Prihlasovacím menom je e-mailová adresa z objednávky. Používateľský účet sa vytvorí automaticky, kupujúci sa nemusí osobitne registrovať.',
-        '7.2 Prístup ku kurzu je časovo neobmedzený („doživotný“), a to po celú dobu, počas ktorej predávajúca kurz prevádzkuje. Ak by predávajúca prevádzkovanie kurzu ukončila, oznámi to kupujúcim e-mailom najmenej 60 dní vopred, aby si kurz mohli dopozerať.',
+        '7.2 Prístup ku kurzu je časovo neobmedzený, a to po celú dobu, počas ktorej predávajúca kurz prevádzkuje. Ak by predávajúca prevádzkovanie kurzu ukončila, oznámi to kupujúcim e-mailom najmenej 60 dní vopred, aby si kurz mohli dopozerať.',
         '7.3 Na pozeranie kurzu je potrebné zariadenie (mobilný telefón, tablet alebo počítač) s aktuálnym internetovým prehliadačom a pripojenie na internet. Tieto technické prostriedky si zabezpečuje kupujúci.',
         '7.4 Ak kupujúci nedostane prístupové údaje do 24 hodín od zaplatenia, mal by skontrolovať priečinok so spamom a potom kontaktovať predávajúcu na {{email}}. Ak kupujúci zabudne heslo, obnoví ho cez odkaz na zabudnuté heslo na prihlasovacej stránke. Ak zadal nesprávnu e-mailovú adresu alebo k nej stratil prístup, predávajúca mu po overení nákupu sprístupní kurz na inú e-mailovú adresu.',
         '7.5 Prístup ku kurzu je určený výlučne kupujúcemu. Kupujúci nesmie svoje prihlasovacie údaje poskytovať, predávať, prenajímať ani inak sprístupňovať tretím osobám.',

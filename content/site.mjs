@@ -7,7 +7,7 @@ export default {
   seo: {
     title: 'Online kurzy zdobenia medovníkov so Soňou | Medovníky Soňa',
     description:
-      'Naučte sa zdobiť medovníky doma, vlastným tempom. Online videokurzy od Sone Višňovskej, aj pre úplných začiatočníkov. Doživotný prístup.',
+      'Naučte sa zdobiť medovníky doma, vlastným tempom. Online videokurzy od Sone Višňovskej, aj pre úplných začiatočníkov. Prístup zostáva na vašom účte.',
     // 1200 x 630 px JPG in src/static/img/
     ogImage: 'og-home.jpg', // the finished set from the course
   },
@@ -22,7 +22,7 @@ export default {
   },
 
   benefits: [
-    { title: 'Doživotný prístup', text: 'Ku kurzu sa môžete vracať každé Vianoce.' },
+    { title: 'Prístup', text: 'Prístup zostáva na vašom účte a môžete sa k nemu kedykoľvek vrátiť.' },
     { title: 'Mobil, tablet aj počítač', text: 'Pozeráte, kde a kedy sa vám to hodí.' },
     { title: 'Aj pre začiatočníkov', text: 'Všetko vám ukážem pekne od začiatku.' },
   ],
