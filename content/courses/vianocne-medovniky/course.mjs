@@ -38,7 +38,7 @@ export default {
 
   // Short pre-contract information under the "Kúpiť kurz" buttons (required by consumer law).
   buyNote:
-    'Kurz sa sprístupní ihneď po zaplatení. Pri objednávke súhlasíte so sprístupnením pred uplynutím 14-dňovej lehoty, čím strácate právo na odstúpenie od zmluvy. Prístup je časovo neobmedzený.',
+    'Kurz sa sprístupní ihneď po zaplatení.',
 
   video: {
     overline: 'Pozrite sa',
