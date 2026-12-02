@@ -22,7 +22,7 @@ export default {
   },
 
   benefits: [
-    { title: 'Prístup', text: 'Prístup zostáva na vašom účte a môžete sa k nemu kedykoľvek vrátiť.' },
+    { title: 'Prístup ku kurzu', text: 'Prístup zostáva na vašom účte a môžete sa k nemu kedykoľvek vrátiť.' },
     { title: 'Mobil, tablet aj počítač', text: 'Pozeráte, kde a kedy sa vám to hodí.' },
     { title: 'Aj pre začiatočníkov', text: 'Všetko vám ukážem pekne od začiatku.' },
   ],
