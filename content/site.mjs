@@ -14,7 +14,7 @@ export default {
 
   hero: {
     overline: 'Medovníky Soňa',
-    title: 'Online kurzy zdobenia medovníkov so Soňou',
+    title: 'Online kurzy zdobenia medovníkov\nso Soňou', // \n = new line
     text: 'Naučte sa zdobiť medovníky doma, vlastným tempom. Videá si pustíte kedykoľvek a koľkokrát potrebujete.',
     button: 'Pozrieť kurzy',
     image: 'home-hero', // from medovnikysona.sk

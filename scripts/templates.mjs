@@ -183,7 +183,7 @@ export function homePage({ site, config, courses, images }) {
   ${picture(images.hero, { alt: h.imageAlt, eager: true, className: 'hero__img' })}
   <div class="hero__content container">
     <p class="overline overline--light">${esc(h.overline)}</p>
-    <h1>${esc(h.title)}</h1>
+    <h1>${esc(h.title).replace(/\n/g, "<br>")}</h1>
     <p class="hero__text">${esc(h.text)}</p>
     <a class="btn btn--light" href="#kurzy">${esc(h.button)}</a>
   </div>

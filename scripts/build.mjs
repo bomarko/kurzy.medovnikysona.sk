@@ -222,7 +222,7 @@ writePage(
       path: '/',
       title: site.seo.title,
       description: site.seo.description,
-      ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title, 'content/site.mjs'),
+      ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title.replace(/\s+/g, " "), 'content/site.mjs'),
     },
     bodyClass: 'page-home',
     body: homePage({
@@ -317,7 +317,7 @@ if (existsSync(LEGAL_DIR)) {
         path,
         title: `${doc.title} | ${site.siteName}`,
         description: doc.description,
-        ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title, 'content/site.mjs'),
+        ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title.replace(/\s+/g, " "), 'content/site.mjs'),
       },
       bodyClass: 'page-legal',
       body: legalPage(doc),
@@ -328,7 +328,7 @@ if (existsSync(LEGAL_DIR)) {
 }
 
 // Online withdrawal: form page, result pages and the PHP handler
-const sharedOg = () => ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title, 'content/site.mjs');
+const sharedOg = () => ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title.replace(/\s+/g, " "), 'content/site.mjs');
 const noindex = (html) => html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"');
 const W = config.site.withdrawalOnlineUrl;
 writePage(
@@ -386,7 +386,7 @@ writePage(
       path: '/404.html',
       title: `Stránka sa nenašla | ${site.siteName}`,
       description: site.seo.description,
-      ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title, 'content/site.mjs'),
+      ogImage: ogImage(join(staticImg, site.seo.ogImage), `/img/${site.seo.ogImage}`, site.hero.title.replace(/\s+/g, " "), 'content/site.mjs'),
     },
     body: notFoundPage(),
   }).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"'),
