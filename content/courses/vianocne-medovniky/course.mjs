@@ -152,7 +152,7 @@ export default {
       { label: 'Dĺžka', value: '{{length}} videa' },
       { label: 'Prístup', value: 'Doživotný online prístup' },
       { label: 'Zariadenia', value: 'Mobil, tablet aj počítač' },
-      { label: 'Jazyk', value: 'Slovenčina. Dobre jej rozumejú aj Česi.' },
+      { label: 'Jazyk', value: 'Slovenčina' },
     ],
   },
 
