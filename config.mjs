@@ -40,20 +40,21 @@ export default {
   //  form. Placeholders stay visible on the site until they are filled in.
   // ---------------------------------------------------------------------------
   seller: {
-    name: 'Soňa Višňovská', // full name of the sole trader
-    businessName: 'SOVI ART', // obchodné meno, if any (else null)
+    // Obchodné meno exactly as in the živnostenský register (the hyphen is part of it)
+    tradeName: 'Soňa Višňovská - SOVI ART',
     ico: '54267226',
-    address: 'SELLER_ADDRESS', // miesto podnikania, e.g. "Hlavná 1, 038 01 Malý Čepčín"
-    dic: 'SELLER_DIC',
+    address: 'Malý Čepčín 89, 038 45 Malý Čepčín', // miesto podnikania
+    dic: '1046418582',
     icDph: null, // IČ DPH only if she becomes a VAT payer, else null
     // Živnostenský register: the Okresný úrad (just the town, e.g. "Martin") and the number
-    registerOffice: 'SELLER_TRADE_REGISTER_OFFICE',
-    registerNumber: 'SELLER_TRADE_REGISTER_NUMBER',
-    phone: 'SELLER_PHONE', // the main site lists +421 949 251 166
+    registerOffice: 'Martin',
+    registerNumber: '550-32601',
+    // No phone number: email (site.email) is the only contact.
     // Slovenská obchodná inšpekcia for the region of the place of business (see soi.sk),
     // e.g. soiRegion "Žilinský kraj", soiAddress "Predmestská 71, P. O. Box B-89, 011 79 Žilina"
-    soiRegion: 'SOI_KRAJ',
-    soiAddress: 'SOI_ADRESA',
+    // Verified on https://www.soi.sk/kontakt on 3 December 2026
+    soiRegion: 'Žilinský kraj',
+    soiAddress: 'Predmestská 71, P. O. BOX B-89, 011 79 Žilina 1',
     // Date the terms and the privacy policy take effect (the launch day), e.g. "15. 12. 2026"
     legalEffectiveDate: 'DATUM_UCINNOSTI',
   },

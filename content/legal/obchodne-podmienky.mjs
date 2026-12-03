@@ -1,6 +1,6 @@
 // Obchodné podmienky (terms of sale), v2 of 2 December 2026. DRAFT until reviewed.
 // Seller data comes from config.mjs (seller). Tokens: {{seller}} {{address}} {{ico}} {{dic}} {{vat}}
-// {{registerOffice}} {{registerNumber}} {{phone}} {{email}} {{soiRegion}} {{soiAddress}} {{site}}
+// {{registerOffice}} {{registerNumber}} {{email}} {{soiRegion}} {{soiAddress}} {{site}}
 // {{effective}} {{termsUrl}} {{privacyUrl}} {{formUrl}} {{onlineUrl}}
 // Text formatting: **bold**, [link text](/url/). A paragraph given as an array is printed as lines.
 // Legal basis: zákon č. 108/2024 Z. z. o ochrane spotrebiteľa (§ 17 ods. 10, § 19 ods. 1 písm. m)),
@@ -28,7 +28,7 @@ export default {
           '{{vat}}',
           '(ďalej len „predávajúca“)',
         ],
-        'Kontakt: e-mail {{email}}, telefón {{phone}}.',
+        'Kontakt: e-mail {{email}}.',
         'Orgán dozoru: Slovenská obchodná inšpekcia, Inšpektorát SOI pre {{soiRegion}}, {{soiAddress}}.',
       ],
     },

@@ -18,9 +18,9 @@ export function rich(s) {
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 }
 
-/** "Soňa Višňovská, SOVI ART, IČO 54267226, <address>" */
+/** "Soňa Višňovská - SOVI ART, Malý Čepčín 89, 038 45 Malý Čepčín, IČO 54267226, DIČ 1046418582" */
 export function sellerLine(seller = {}) {
-  return [seller.name, seller.businessName, seller.ico && `IČO ${seller.ico}`, seller.address].filter(Boolean).join(', ');
+  return [seller.tradeName, seller.address, seller.ico && `IČO ${seller.ico}`, seller.dic && `DIČ ${seller.dic}`].filter(Boolean).join(', ');
 }
 
 // ---------------------------------------------------------------------------
@@ -166,7 +166,7 @@ function footer({ site, config }) {
   </div>
   <div class="container site-footer__bottom">
     <p>© ${year} <a href="${attr(s.mainSiteUrl)}">${esc(f.mainSiteText)}</a>, Soňa Višňovská</p>
-    ${seller ? `<p class="site-footer__legal">Predávajúca: ${esc(seller)}</p>` : ''}
+    ${seller ? `<p class="site-footer__legal">${esc(seller)}</p>` : ''}
     ${f.copyrightNotice ? `<p class="site-footer__legal">${esc(f.copyrightNotice)}</p>` : ''}
   </div>
 </footer>`;

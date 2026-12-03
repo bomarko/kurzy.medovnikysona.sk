@@ -283,14 +283,13 @@ for (const c of courses) {
 const LEGAL_DIR = join(ROOT, 'content', 'legal');
 const seller = config.seller || {};
 const legalTokens = {
-  seller: [seller.name, seller.businessName].filter(Boolean).join(', '),
+  seller: seller.tradeName,
   address: seller.address,
   ico: seller.ico,
   dic: seller.dic,
   vat: seller.icDph ? `IČ DPH: ${seller.icDph}` : 'predávajúca nie je platiteľkou DPH',
   registerOffice: seller.registerOffice,
   registerNumber: seller.registerNumber,
-  phone: seller.phone,
   email: config.site.email,
   soiRegion: seller.soiRegion,
   soiAddress: seller.soiAddress,

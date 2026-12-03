@@ -14,7 +14,7 @@ export default {
       heading: '1. Prevádzkovateľ',
       paragraphs: [
         'Prevádzkovateľom osobných údajov je {{seller}}, s miestom podnikania {{address}}, IČO: {{ico}} (ďalej len „prevádzkovateľ“ alebo „my“).',
-        'V otázkach ochrany osobných údajov nás kontaktujte na {{email}} alebo na telefónnom čísle {{phone}}. Zodpovednú osobu sme nevymenovali, pretože nám to zákon neukladá.',
+        'V otázkach ochrany osobných údajov nás kontaktujte na {{email}}. Zodpovednú osobu sme nevymenovali, pretože nám to zákon neukladá.',
         'Osobné údaje spracúvame v súlade s nariadením (EÚ) 2016/679 (GDPR) a zákonom č. 18/2018 Z. z. o ochrane osobných údajov.',
       ],
     },
