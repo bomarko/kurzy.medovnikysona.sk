@@ -415,11 +415,11 @@ html, body { overflow-x: clip; }
 .buy-note { max-width: 520px; margin: 16px auto 0; font-size: .8rem; line-height: 1.55; text-align: center; color: rgba(255, 255, 255, .82); }
 
 /* ---------- Course photos under "Čo sa naučíte" ---------- */
-.photo-strip { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.photo-strip { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .photo-strip a { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
 .photo-strip img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .photo-strip a:hover img { transform: scale(1.04); }
-@media (min-width: 900px) { .photo-strip { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+@media (min-width: 900px) { .photo-strip { gap: 14px; } }
 
 /* ---------- Legal: links, fill-in fields, print ---------- */
 .legal a { color: var(--heading); }

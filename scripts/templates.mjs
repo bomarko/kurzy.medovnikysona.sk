@@ -286,6 +286,12 @@ export function coursePage({ config, course: c }) {
   <div class="container container--narrow">
     ${heading(c.video, { id: 'ukazka-title' })}
     ${videoEmbed(c)}
+    ${c.img.preview?.length ? `<ul class="photo-strip">
+      ${join(c.img.preview, (g) => {
+        const big = g.variants[g.variants.length - 1];
+        return `<li><a href="${g.url}${big.file}" data-lightbox>${picture(g, { alt: g.alt, sizes: '(min-width: 860px) 380px, 50vw' })}</a></li>`;
+      })}
+    </ul>` : ''}
     <blockquote class="quote quote--center"><p>${esc(c.video.quote)}</p><footer>Soňa</footer></blockquote>
   </div>
 </section>
@@ -296,12 +302,6 @@ export function coursePage({ config, course: c }) {
     <ol class="learn">
       ${join(c.learn.items, (it) => `<li><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`)}
     </ol>
-    ${c.img.learn?.length ? `<ul class="photo-strip">
-      ${join(c.img.learn, (g) => {
-        const big = g.variants[g.variants.length - 1];
-        return `<li><a href="${g.url}${big.file}" data-lightbox>${picture(g, { alt: g.alt, sizes: '(min-width: 900px) 25vw, 50vw' })}</a></li>`;
-      })}
-    </ul>` : ''}
   </div>
 </section>
 

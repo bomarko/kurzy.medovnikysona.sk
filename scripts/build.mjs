@@ -159,7 +159,7 @@ for (const slug of readdirSync(COURSES_DIR).sort()) {
       card: image(imgDir, imgUrl, course.images.card, where),
       poster: image(imgDir, imgUrl, course.video?.poster || course.images.card, where),
       gallery: (course.make?.gallery || []).map((g) => ({ ...image(imgDir, imgUrl, g.image, where), alt: g.alt })),
-      learn: (course.learn?.photos || []).map((g) => ({ ...image(imgDir, imgUrl, g.image, where), alt: g.alt })),
+      preview: (course.video?.photos || []).map((g) => ({ ...image(imgDir, imgUrl, g.image, where), alt: g.alt })),
     },
     og: ogImage(join(imgDir, course.images.og), `${imgUrl}${course.images.og}`, course.title, where),
     srcImgDir: imgDir,

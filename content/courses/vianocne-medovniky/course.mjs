@@ -47,18 +47,18 @@ export default {
     poster: 'poster',
     quote:
       'Dievčatá, nepotrebujete nič iné, len čas, dobrú náladu a chuť naučiť sa niečo nové. A keď sa to nepodarí na prvýkrát, podarí sa na druhýkrát.',
-  },
-
-  learn: {
-    overline: 'Krok za krokom',
-    title: 'Čo sa naučíte',
-    // Photos from the course shown under the list (image names from ./images/).
+    // Photos from the course shown under the video (image names from ./images/).
     photos: [
       { image: 'learn-1', alt: 'Soňa ťahá jemnú mriežku na medovníkovom srdiečku' },
       { image: 'learn-2', alt: 'Soňa maľuje štetcom priesvitný ľadový efekt na medovník' },
       { image: 'learn-3', alt: 'Zdobenie čipkového vzoru na medovníkovom zvončeku' },
       { image: 'learn-4', alt: 'Snehová vločka zo zdobiaceho vrecúška na medovníkovej rukavičke' },
     ],
+  },
+
+  learn: {
+    overline: 'Krok za krokom',
+    title: 'Čo sa naučíte',
     items: [
       {
         title: 'Základná bielková poleva',
