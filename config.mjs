@@ -67,7 +67,7 @@ export default {
     'vianocne-medovniky': {
       // systeme.io order page for this course (the "Kúpiť kurz" buttons).
       // Works once the systeme.io funnel is published.
-      checkoutUrl: 'https://platby.medovnikysona.sk/vianocne-medovniky',
+      checkoutUrl: 'https://kurz.medovnikysona.sk/vianocne-medovniky',
 
       // Price in euros as a number, e.g. 49 or 39.90. Shown as "49 €" / "39,90 €".
       priceEur: 60,

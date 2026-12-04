@@ -52,7 +52,7 @@ export default {
       heading: '4. Webové stránky a cookies',
       paragraphs: [
         '**{{site}}** nepoužíva súbory cookie ani analytické či reklamné nástroje. Písma sú uložené priamo na našom serveri. Ukážkové video sa načíta zo služby YouTube až po kliknutí na tlačidlo prehrávania, v režime so zvýšenou ochranou súkromia (youtube-nocookie.com). Po spustení videa sa na prehrávanie vzťahujú podmienky spoločnosti Google.',
-        '**Objednávkový formulár (platby.medovnikysona.sk) a členská sekcia s kurzom** bežia na platforme systeme.io. Tie používajú nevyhnutné súbory cookie, bez ktorých by nefungovalo prihlásenie, objednávka a platba (napríklad na udržanie prihlásenia a na ochranu platieb pred podvodmi zo strany platobnej brány Stripe). Na tieto cookies nepotrebujeme váš súhlas. Iné cookies (analytické alebo reklamné) na týchto stránkach nezapíname.',
+        '**Objednávkový formulár (kurz.medovnikysona.sk) a členská sekcia s kurzom** bežia na platforme systeme.io. Tie používajú nevyhnutné súbory cookie, bez ktorých by nefungovalo prihlásenie, objednávka a platba (napríklad na udržanie prihlásenia a na ochranu platieb pred podvodmi zo strany platobnej brány Stripe). Na tieto cookies nepotrebujeme váš súhlas. Iné cookies (analytické alebo reklamné) na týchto stránkach nezapíname.',
         'Server pri každej návšteve automaticky zaznamenáva technické údaje (IP adresu, čas, prehliadač) do protokolov, ktoré slúžia na zabezpečenie prevádzky a riešenie chýb. Právny základ: oprávnený záujem (čl. 6 ods. 1 písm. f) GDPR).',
       ],
     },

@@ -35,7 +35,7 @@ export default {
     {
       heading: '2. Úvodné ustanovenia',
       paragraphs: [
-        '2.1 Tieto obchodné podmienky upravujú práva a povinnosti predávajúcej a kupujúceho pri predaji online videokurzov (ďalej len „kurz“) prostredníctvom stránky {{site}} a objednávkového formulára na platby.medovnikysona.sk.',
+        '2.1 Tieto obchodné podmienky upravujú práva a povinnosti predávajúcej a kupujúceho pri predaji online videokurzov (ďalej len „kurz“) prostredníctvom stránky {{site}} a objednávkového formulára na kurz.medovnikysona.sk.',
         '2.2 Kupujúcim je spotrebiteľ, teda fyzická osoba, ktorá pri uzatváraní a plnení zmluvy nekoná v rámci svojej podnikateľskej činnosti alebo povolania, alebo podnikateľ. Ustanovenia, ktoré sa týkajú iba spotrebiteľov, sú v texte výslovne označené.',
         '2.3 Objednávky, platby, používateľský účet, prístup ku kurzu a doklady o kúpe technicky zabezpečuje platforma systeme.io, ktorú prevádzkuje spoločnosť ITACWT Limited (Írsko). Platby kartou spracúva platobná brána Stripe. Zmluva sa však uzatvára výlučne medzi kupujúcim a predávajúcou.',
         '2.4 Zmluva sa uzatvára v slovenskom jazyku. Kurz je v slovenskom jazyku.',

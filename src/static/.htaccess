@@ -39,9 +39,9 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(html)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  # The systeme.io order pages (platby.medovnikysona.sk) use our fonts
+  # The systeme.io order pages (kurz.medovnikysona.sk) use our fonts
   <FilesMatch "\.woff2$">
-    Header set Access-Control-Allow-Origin "https://platby.medovnikysona.sk"
+    Header set Access-Control-Allow-Origin "https://kurz.medovnikysona.sk"
   </FilesMatch>
   # CSS/JS are versioned (?v=hash), fonts never change
   <FilesMatch "\.(css|js|woff2)$">

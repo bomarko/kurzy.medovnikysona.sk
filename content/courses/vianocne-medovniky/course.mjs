@@ -173,7 +173,7 @@ export default {
     items: [
       {
         q: 'Ako sa ku kurzu dostanem po zaplatení?',
-        a: 'Hneď po zaplatení vám prídu dva e-maily. V prvom je odkaz na nastavenie hesla, v druhom potvrdenie o platbe a faktúra v PDF. Nikde sa nemusíte registrovať: prihlasovacím menom je e-mail, ktorý zadáte pri objednávke. Po prihlásení nájdete kurz na adrese platby.medovnikysona.sk/school/course/vianocne-medovniky.',
+        a: 'Hneď po zaplatení vám prídu dva e-maily. V prvom je odkaz na nastavenie hesla, v druhom potvrdenie o platbe a faktúra v PDF. Nikde sa nemusíte registrovať: prihlasovacím menom je e-mail, ktorý zadáte pri objednávke. Po prihlásení nájdete kurz na adrese kurz.medovnikysona.sk/school/course/vianocne-medovniky.',
       },
       {
         q: 'Čo ak mi e-mail nepríde?',

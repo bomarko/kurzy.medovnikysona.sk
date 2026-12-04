@@ -108,7 +108,7 @@ After launch, send one real test from the live site and check that both emails a
 
 ## systeme.io snippets
 
-Every build also writes `systeme-snippets/order-page-<slug>.html` and `systeme-snippets/thank-you.html` from `config.mjs`. Each file has three marked parts (header with styles, content, footer) to paste into three systeme.io **Raw HTML** elements. Fonts load from this site (`.htaccess` allows `https://platby.medovnikysona.sk`). Re-paste after changing the price or the seller data.
+Every build also writes `systeme-snippets/order-page-<slug>.html` and `systeme-snippets/thank-you.html` from `config.mjs`. Each file has three marked parts (header with styles, content, footer) to paste into three systeme.io **Raw HTML** elements. Fonts load from this site (`.htaccess` allows `https://kurz.medovnikysona.sk`). Re-paste after changing the price or the seller data.
 
 ## Add a new course (step by step)
 

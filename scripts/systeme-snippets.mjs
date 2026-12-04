@@ -1,5 +1,5 @@
 // Writes the HTML snippets Marko pastes into systeme.io "Raw HTML" elements, so the order page
-// (platby.medovnikysona.sk) and the thank-you page look like this site. Called by the build, so
+// (kurz.medovnikysona.sk) and the thank-you page look like this site. Called by the build, so
 // the price, seller data and links stay in sync with config.mjs. Output: systeme-snippets/*.html
 //
 // The snippets only add things around the systeme.io order form (header, styles, course summary,
