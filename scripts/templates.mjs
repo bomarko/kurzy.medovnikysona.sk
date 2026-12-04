@@ -310,10 +310,7 @@ export function coursePage({ config, course: c }) {
     ${heading(c.make, { id: 'vytvorite-title' })}
     <p class="lead">${esc(c.make.text)}</p>
     <ul class="gallery">
-      ${join(c.img.gallery, (g) => {
-        const big = g.variants[g.variants.length - 1];
-        return `<li><a href="${g.url}${big.file}" data-lightbox>${picture(g, { alt: g.alt, sizes: '(min-width: 900px) 33vw, 50vw' })}</a></li>`;
-      })}
+      ${join(c.img.gallery, (g) => `<li>${picture(g, { alt: g.alt, sizes: '(min-width: 900px) 33vw, 50vw' })}</li>`)}
     </ul>
   </div>
 </section>
