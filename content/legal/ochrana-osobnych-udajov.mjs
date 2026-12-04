@@ -1,4 +1,4 @@
-// Ochrana osobných údajov (privacy policy, GDPR), v2 of 2 December 2026. DRAFT until reviewed.
+// Ochrana osobných údajov (privacy policy, GDPR), v2 of 2 December 2026.
 // Same tokens and formatting as obchodne-podmienky.mjs.
 // Keep section 4 true: kurzy.medovnikysona.sk itself has no cookies, analytics or trackers.
 
@@ -7,7 +7,7 @@ export default {
   title: 'Ochrana osobných údajov',
   description: 'Ako spracúvame osobné údaje pri predaji online kurzov na kurzy.medovnikysona.sk.',
   updated: '{{effective}}',
-  draft: true,
+  draft: false,
 
   sections: [
     {

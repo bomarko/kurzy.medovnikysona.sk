@@ -38,7 +38,7 @@ export default {
 
   // Short pre-contract information under the "Kúpiť kurz" buttons (required by consumer law).
   buyNote:
-    'Kurz sa sprístupní ihneď po zaplatení.',
+    'Kurz sa sprístupní ihneď po zaplatení. Pri objednávke súhlasíte so sprístupnením pred uplynutím 14-dňovej lehoty, čím strácate právo na odstúpenie od zmluvy. Prístup je časovo neobmedzený.',
 
   video: {
     overline: 'Pozrite sa',
@@ -160,7 +160,7 @@ export default {
     overline: 'Dobré vedieť',
     title: 'Praktické informácie',
     items: [
-      { label: 'Dĺžka', value: '{{length}} videa' },
+      { label: 'Dĺžka', value: '{{length}}' },
       { label: 'Prístup', value: 'Zostáva na vašom účte' },
       { label: 'Zariadenia', value: 'Mobil, tablet aj počítač' },
       { label: 'Jazyk', value: 'Slovenčina' },
@@ -173,11 +173,15 @@ export default {
     items: [
       {
         q: 'Ako sa ku kurzu dostanem po zaplatení?',
-        a: 'Hneď po zaplatení vám prídu dva e-maily: odkaz na nastavenie hesla do členskej sekcie, kde nájdete celý kurz, a potvrdenie objednávky. Nikde sa nemusíte registrovať, prihlasovacím menom je e-mail, ktorý zadáte pri objednávke.',
+        a: 'Hneď po zaplatení vám prídu dva e-maily. V prvom je odkaz na nastavenie hesla, v druhom potvrdenie o platbe a faktúra v PDF. Nikde sa nemusíte registrovať: prihlasovacím menom je e-mail, ktorý zadáte pri objednávke. Po prihlásení nájdete kurz na adrese platby.medovnikysona.sk/school/course/vianocne-medovniky.',
       },
       {
-        q: 'Čo ak mi e-mail nepríde alebo zabudnem heslo?',
-        a: 'Ak e-mail nevidíte, pozrite sa do priečinka so spamom alebo hromadnou poštou. Ak ani do 24 hodín nepríde, napíšte mi na {{email}} a prístup vám pošlem. Zabudnuté heslo si obnovíte sami cez odkaz na zabudnuté heslo na prihlasovacej stránke.',
+        q: 'Čo ak mi e-mail nepríde?',
+        a: 'Pozrite sa do priečinka Spam alebo Promo akcie. Ak tam e-mail nie je, napíšte mi na {{email}} a prístup vám pošlem.',
+      },
+      {
+        q: 'Čo ak zabudnem heslo?',
+        a: 'Na prihlasovacej stránke kliknite na odkaz „Zabudli ste heslo?“. Na váš e-mail vám príde odkaz na nastavenie nového hesla.',
       },
       {
         q: 'Ako dlho budem mať ku kurzu prístup?',
@@ -193,7 +197,7 @@ export default {
       },
       {
         q: 'Dostanem faktúru?',
-        a: 'Áno. Faktúru dostanete automaticky e-mailom po zaplatení.',
+        a: 'Áno. Faktúru v PDF dostanete automaticky e-mailom hneď po zaplatení, spolu s potvrdením o platbe.',
       },
       {
         q: 'Môžem kurz vrátiť?',

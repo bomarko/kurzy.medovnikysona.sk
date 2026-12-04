@@ -104,7 +104,7 @@ ${join(jsonLd, (o) => `<script type="application/ld+json">${JSON.stringify(o).re
 </head>
 <body class="${bodyClass}">
 <a class="skip-link" href="#obsah">Preskočiť na obsah</a>
-${header({ site, config })}
+${header({ site, config, path: page.path })}
 <main id="obsah">
 ${body}
 </main>
@@ -114,16 +114,33 @@ ${footer({ site, config })}
 `;
 }
 
-function header({ site, config }) {
+// Same menu as medovnikysona.sk. Everything except "Online kurzy" points to the main site.
+// "Kurzy" is a disclosure button (works with mouse, keyboard and touch, see src/main.js).
+function header({ site, config, path = '/' }) {
+  const main = config.site.mainSiteUrl;
+  const here = path === '/' ? ' aria-current="page"' : '';
   return `<header class="site-header">
   <div class="container site-header__inner">
-    <a class="logo" href="/" aria-label="${attr(site.siteName)}: online kurzy, úvodná stránka">
+    <a class="logo" href="${attr(main)}" aria-label="${attr(site.siteName)}: hlavná stránka medovnikysona.sk">
       <img src="/img/logo-dark.png" width="240" height="211" alt="${attr(site.siteName)}">
     </a>
-    <nav class="nav" aria-label="Hlavná navigácia">
-      <a href="/#kurzy">Kurzy</a>
-      <a href="/#o-mne">O mne</a>
-      <a class="nav__ext" href="${attr(config.site.mainSiteUrl)}">medovnikysona.sk</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hlavne-menu">
+      <span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__text">Menu</span>
+    </button>
+    <nav class="nav" id="hlavne-menu" aria-label="Hlavná navigácia">
+      <ul class="nav__list">
+        <li><a href="${attr(main)}/novinky/">Novinky</a></li>
+        <li><a href="${attr(main)}/galeria/">Galéria</a></li>
+        <li><a href="${attr(main)}/cennik/">Cenník</a></li>
+        <li class="nav__drop is-current">
+          <button class="nav__parent" type="button" aria-expanded="false" aria-controls="menu-kurzy">Kurzy</button>
+          <ul class="nav__sub" id="menu-kurzy">
+            <li><a href="${attr(main)}/kurzy/">Osobné kurzy</a></li>
+            <li><a class="is-current" href="${attr(config.site.baseUrl)}/"${here}>Online kurzy</a></li>
+          </ul>
+        </li>
+        <li><a href="${attr(main)}/kontakt/">Kontakt</a></li>
+      </ul>
     </nav>
   </div>
 </header>`;

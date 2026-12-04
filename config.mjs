@@ -55,8 +55,8 @@ export default {
     // Verified on https://www.soi.sk/kontakt on 3 December 2026
     soiRegion: 'Žilinský kraj',
     soiAddress: 'Predmestská 71, P. O. BOX B-89, 011 79 Žilina 1',
-    // Date the terms and the privacy policy take effect (the launch day), e.g. "15. 12. 2026"
-    legalEffectiveDate: 'DATUM_UCINNOSTI',
+    // Date the terms and the privacy policy take effect (the launch day)
+    legalEffectiveDate: '5. decembra 2026',
   },
 
   // ---------------------------------------------------------------------------
@@ -70,7 +70,7 @@ export default {
       checkoutUrl: 'https://platby.medovnikysona.sk/vianocne-medovniky',
 
       // Price in euros as a number, e.g. 49 or 39.90. Shown as "49 €" / "39,90 €".
-      priceEur: 80,
+      priceEur: 60,
 
       // Optional original price to show crossed out during a sale, e.g. 59.
       // Leave as null for no sale.
@@ -82,8 +82,8 @@ export default {
       // vertical: true for upright videos (YouTube Shorts, Reels), false for widescreen.
       video: { provider: 'youtube', videoId: 'Z240_Xp-F_Q', vertical: true },
 
-      // Total length of the course videos as shown on the page, e.g. "2 hodiny 10 minút".
-      length: '1 hodina 37 minút',
+      // Course length as shown on the course page and the homepage card.
+      length: '12 video lekcií, spolu 1\u00a0h\u00a037\u00a0min', // \u00a0 = non-breaking space
     },
   },
 };

@@ -2,6 +2,52 @@
 (function () {
   'use strict';
 
+  // 0. Main menu. Phones: the hamburger opens the menu, "Kurzy" opens its two items on tap.
+  //    Desktop: "Kurzy" opens on hover, on keyboard focus and on click. Escape closes.
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('hlavne-menu');
+  var drop = document.querySelector('.nav__drop');
+  var parent = drop && drop.querySelector('.nav__parent');
+  function setMenu(open) {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  }
+  function setDrop(open) {
+    if (!drop) return;
+    parent.setAttribute('aria-expanded', String(open));
+    drop.classList.toggle('is-open', open);
+    drop.classList.toggle('is-closed', !open);
+  }
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+  }
+  if (drop && parent) {
+    parent.addEventListener('click', function () {
+      setDrop(parent.getAttribute('aria-expanded') !== 'true');
+    });
+    drop.addEventListener('mouseleave', function () { drop.classList.remove('is-closed'); });
+    drop.addEventListener('focusout', function (e) {
+      if (!drop.contains(e.relatedTarget)) { setDrop(false); drop.classList.remove('is-closed'); }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (drop && drop.contains(document.activeElement)) {
+      setDrop(false);
+      parent.focus();
+    } else if (nav && nav.classList.contains('is-open')) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (drop && !drop.contains(e.target)) { setDrop(false); drop.classList.remove('is-closed'); }
+    if (nav && toggle && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+  });
+
   // 1. Teaser video: load the YouTube/Vimeo player only after a click.
   //    Faster page, and no third-party requests until the visitor wants the video.
   document.querySelectorAll('.video__play[data-embed]').forEach(function (link) {

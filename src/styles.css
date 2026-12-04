@@ -109,23 +109,92 @@ p { margin: 0 0 1em; }
 .link-arrow { font-family: var(--f-head); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .link-arrow::after { content: ' \2192'; }
 
-/* ---------- Header ---------- */
-.site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+/* ---------- Header (looks like the menu on medovnikysona.sk) ---------- */
+/* Not sticky on purpose: it never covers content while scrolling. */
+html, body { overflow-x: clip; }
+.site-header { position: relative; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 16px; }
 .logo img { height: 56px; width: auto; }
-.nav { display: flex; gap: clamp(16px, 4vw, 36px); }
-html, body { overflow-x: clip; }
-.nav a {
-  font: 500 .75rem/1 var(--f-head);
-  text-transform: uppercase;
-  letter-spacing: .16em;
-  color: var(--heading);
+.nav__list, .nav__sub { list-style: none; margin: 0; padding: 0; }
+.nav a, .nav__parent {
+  display: block;
+  font: 700 13px/30px var(--f-head);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
   text-decoration: none;
-  padding: 12px 0;
 }
-.nav a:hover { text-decoration: underline; }
-.nav__ext { display: none; }
-@media (min-width: 640px) { .nav__ext { display: inline; } .logo img { height: 64px; } }
+.nav__parent { background: none; border: 0; cursor: pointer; }
+.nav__parent::after {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+}
+.nav__parent[aria-expanded="true"]::after { transform: rotate(-135deg); margin-bottom: -1px; }
+.nav a:hover, .nav__parent:hover, .nav a:focus-visible, .nav__parent:focus-visible { color: var(--heading); }
+.nav__sub a { font: 500 13px/26px var(--f-body); }
+.nav__sub a.is-current { color: var(--heading); font-weight: 700; }
+
+/* Toggle button for phones */
+.nav-toggle {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 0 10px 10px;
+  background: none; border: 0; cursor: pointer; color: var(--heading);
+  font: 700 13px/1 var(--f-head);
+}
+.nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after {
+  display: block; width: 22px; height: 2px; background: currentColor; transition: transform .2s;
+}
+.nav-toggle__bars { position: relative; }
+.nav-toggle__bars::before, .nav-toggle__bars::after { content: ''; position: absolute; left: 0; }
+.nav-toggle__bars::before { top: -7px; }
+.nav-toggle__bars::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::after { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 899px) {
+  /* Without JavaScript the menu is simply listed open below the logo. */
+  html:not(.js) .nav-toggle { display: none; }
+  html:not(.js) .site-header__inner { flex-wrap: wrap; }
+  html:not(.js) .nav { flex-basis: 100%; }
+  .js .nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,.08);
+  }
+  .js .nav.is-open { display: block; }
+  .nav__list { padding: 8px var(--gutter) 16px; }
+  .nav__list > li { border-top: 1px solid var(--line); }
+  .nav__list > li:first-child { border-top: 0; }
+  .nav a, .nav__parent { width: 100%; padding: 9px 0; text-align: left; font-size: 14px; }
+  .nav__parent::after { float: right; margin-top: 12px; }
+  .nav__drop.is-current > .nav__parent { color: var(--heading); }
+  .js .nav__sub { display: none; }
+  .js .nav__drop.is-open .nav__sub { display: block; }
+  .nav__sub { padding: 0 0 8px 16px; }
+  .nav__sub a { padding: 6px 0; font-size: 14px; }
+}
+
+@media (min-width: 900px) {
+  .logo img { height: 64px; }
+  .nav-toggle { display: none; }
+  .nav__list { display: flex; align-items: center; }
+  .nav__list > li { position: relative; }
+  .nav__list > li > a, .nav__parent { padding: 0 15px; border: 1px solid transparent; }
+  /* Current section gets a thin frame, like on medovnikysona.sk */
+  .nav__drop.is-current > .nav__parent { border-color: var(--line); color: var(--heading); }
+  .nav__sub {
+    position: absolute; top: 100%; left: 0; min-width: 190px; margin-top: 10px; padding: 14px 0;
+    background: var(--white); border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    visibility: hidden; opacity: 0; transform: translateY(-4px);
+    transition: opacity .2s, transform .2s, visibility 0s linear .2s;
+  }
+  /* bridge the gap so the menu stays open when the mouse moves down */
+  .nav__sub::before { content: ''; position: absolute; left: 0; right: 0; top: -11px; height: 11px; }
+  .nav__drop:hover .nav__sub, .nav__drop:focus-within .nav__sub, .nav__drop.is-open .nav__sub {
+    visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .2s;
+  }
+  .js .nav__drop.is-closed .nav__sub { visibility: hidden; opacity: 0; }
+  .nav__sub a { padding: 4px 22px; white-space: nowrap; }
+}
 
 /* ---------- Hero ---------- */
 .hero {

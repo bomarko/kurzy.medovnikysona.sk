@@ -1,4 +1,4 @@
-// Obchodné podmienky (terms of sale), v2 of 2 December 2026. DRAFT until reviewed.
+// Obchodné podmienky (terms of sale), v2 of 2 December 2026.
 // Seller data comes from config.mjs (seller). Tokens: {{seller}} {{address}} {{ico}} {{dic}} {{vat}}
 // {{registerOffice}} {{registerNumber}} {{email}} {{soiRegion}} {{soiAddress}} {{site}}
 // {{effective}} {{termsUrl}} {{privacyUrl}} {{formUrl}} {{onlineUrl}}
@@ -13,7 +13,7 @@ export default {
   updated: '{{effective}}',
   // While true: a "návrh" note is shown on the page, search engines are told not to index it,
   // and the build prints a reminder. Set to false once the document has been reviewed.
-  draft: true,
+  draft: false,
 
   sections: [
     {

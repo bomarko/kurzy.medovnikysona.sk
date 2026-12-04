@@ -1,4 +1,4 @@
-// Vzorový formulár na odstúpenie od zmluvy (annex to the terms, point 8.3 and 13.4). DRAFT until reviewed.
+// Vzorový formulár na odstúpenie od zmluvy (annex to the terms, point 8.3 and 13.4).
 // Same tokens and formatting as obchodne-podmienky.mjs. "fields" are printed as lines to fill in by hand.
 
 export default {
@@ -7,7 +7,7 @@ export default {
   description: 'Vzorový formulár na odstúpenie od zmluvy o online kurze, príloha k obchodným podmienkam kurzy.medovnikysona.sk.',
   overline: 'Príloha k obchodným podmienkam',
   printable: true,
-  draft: true,
+  draft: false,
 
   sections: [
     {
