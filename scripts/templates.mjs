@@ -154,7 +154,7 @@ function footer({ site, config }) {
   return `<footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
-      <img src="/img/logo-light.png" width="120" height="106" alt="${attr(site.siteName)}" loading="lazy">
+      <img src="/img/logo-dark.png" width="240" height="211" alt="${attr(site.siteName)}" loading="lazy">
       <p>${esc(f.tagline)}</p>
     </div>
     <div class="site-footer__col">

@@ -59,13 +59,13 @@ input:focus, select:focus { outline: 2px solid #242424; outline-offset: 1px; }
 .ms-thanks a { color: #28262b; }
 .ms-btn { display: inline-block; margin-top: 10px; padding: 15px 28px; background: #242424; color: #fff !important; font: 600 13px/1 'Montserrat', Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
 
-.ms-footer { background: #242424; color: rgba(255,255,255,.78); font: 400 14px/1.6 'Raleway', Arial, sans-serif; margin-top: 40px; }
+.ms-footer { background: #e4dbcf; color: #565656; font: 400 14px/1.6 'Raleway', Arial, sans-serif; margin-top: 40px; }
 .ms-footer .ms-wrap { padding-block: 28px; text-align: center; }
 .ms-footer p { margin: 0 0 8px; }
-.ms-footer a { color: rgba(255,255,255,.92) !important; text-decoration: none; }
+.ms-footer a { color: #28262b !important; text-decoration: none; }
 .ms-footer a:hover { text-decoration: underline; }
 .ms-footer__links a { display: inline-block; margin: 0 10px 6px; }
-.ms-footer__small { font-size: 12px; color: rgba(255,255,255,.6); }
+.ms-footer__small { font-size: 12px; color: #565656; }
 </style>`;
 
   const header = (backHref, backText) => `<header class="ms-header">
