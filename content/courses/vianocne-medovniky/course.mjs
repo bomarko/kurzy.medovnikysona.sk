@@ -36,9 +36,8 @@ export default {
     og: 'og.jpg', // 1200 x 630 px JPG shown when the link is shared on Facebook
   },
 
-  // Short pre-contract information under the "Kúpiť kurz" buttons (required by consumer law).
-  buyNote:
-    'Kurz sa sprístupní ihneď po zaplatení. Pri objednávke súhlasíte so sprístupnením pred uplynutím 14-dňovej lehoty, čím strácate právo na odstúpenie od zmluvy. Prístup je časovo neobmedzený.',
+  // Optional short note under the "Kúpiť kurz" buttons, e.g. buyNote: 'Kurz sa sprístupní ihneď po zaplatení.'
+  // Not used now: the systeme.io order page shows this information and the consent checkbox.
 
   video: {
     overline: 'Pozrite sa',
