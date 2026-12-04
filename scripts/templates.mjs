@@ -45,10 +45,10 @@ function heading({ overline, title }, { level = 2, id = '', light = false } = {}
 </header>`;
 }
 
-function priceHtml(course, className = 'price', { note = false } = {}) {
+function priceHtml(course, className = 'price') {
   return `<p class="${className}">${
     course.priceBefore ? `<s aria-label="Pôvodná cena ${attr(course.priceBefore)}">${esc(course.priceBefore)}</s> ` : ''
-  }<span>${esc(course.price)}</span>${note ? ' <small class="price__note">(konečná cena)</small>' : ''}</p>`;
+  }<span>${esc(course.price)}</span></p>`;
 }
 
 function buyNote(course) {
@@ -268,7 +268,7 @@ export function coursePage({ config, course: c }) {
     <h1>${esc(c.title)}</h1>
     <p class="hero__text">${esc(c.promise)}</p>
     <div class="hero__buy" id="hero-buy">
-      ${priceHtml(c, 'price price--hero', { note: true })}
+      ${priceHtml(c, 'price price--hero')}
       ${buyButton(c, { light: true })}
     </div>
     ${buyNote(c)}
@@ -353,7 +353,7 @@ export function coursePage({ config, course: c }) {
     ${heading(c.finalCta, { id: 'final-title', light: true })}
     <p class="lead">${esc(c.finalCta.text)}</p>
     <p class="final-cta__name">${esc(c.title)}</p>
-    ${priceHtml(c, 'price price--final', { note: true })}
+    ${priceHtml(c, 'price price--final')}
     ${buyButton(c, { light: true })}
     ${buyNote(c)}
   </div>

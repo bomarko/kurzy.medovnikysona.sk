@@ -413,7 +413,6 @@ html, body { overflow-x: clip; }
 .card__meta { font: 600 .75rem/1.4 var(--f-head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 
 /* ---------- Price note, pre-contract note under the buy buttons ---------- */
-.price__note { font: 400 .8rem/1 var(--f-body); letter-spacing: .02em; opacity: .85; }
 .buy-note { max-width: 520px; margin: 16px auto 0; font-size: .8rem; line-height: 1.55; text-align: center; color: rgba(255, 255, 255, .82); }
 
 /* ---------- Course photos under "Čo sa naučíte" ---------- */
