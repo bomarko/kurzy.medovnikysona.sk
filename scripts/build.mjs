@@ -58,7 +58,14 @@ function formatPrice(value) {
   return `${n.toLocaleString('sk-SK', { minimumFractionDigits: digits, maximumFractionDigits: digits })} €`;
 }
 
-function videoConfig(v = {}) {
+function videoConfig(v = {}, slug = '') {
+  // Self-hosted teaser: an MP4 in content/courses/<slug>/media/ (no third-party player at all).
+  if (v.provider === 'file') {
+    if (!v.file || PLACEHOLDER.test(v.file)) return { ready: false };
+    const src = join(COURSES_DIR, slug, 'media', v.file);
+    if (!existsSync(src)) errors.push(`config.mjs courses['${slug}'].video: file not found: ${src}`);
+    return { ready: true, file: true, vertical: Boolean(v.vertical), src: `/${slug}/media/${v.file}` };
+  }
   const id = String(v.videoId || '');
   if (!id || PLACEHOLDER.test(id)) return { ready: false };
   if (v.provider === 'vimeo') {
@@ -69,7 +76,7 @@ function videoConfig(v = {}) {
       embedUrl: `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1&dnt=1`,
     };
   }
-  if (v.provider !== 'youtube') errors.push(`Unknown video provider "${v.provider}". Use "youtube" or "vimeo".`);
+  if (v.provider !== 'youtube') errors.push(`Unknown video provider "${v.provider}". Use "youtube", "vimeo" or "file".`);
   return {
     ready: true,
     vertical: Boolean(v.vertical),
@@ -153,7 +160,7 @@ for (const slug of readdirSync(COURSES_DIR).sort()) {
     priceNumber: Number(cfg.priceEur),
     checkoutUrl: cfg.checkoutUrl,
     length: cfg.length,
-    videoConfig: videoConfig(cfg.video),
+    videoConfig: videoConfig(cfg.video, slug),
     img: {
       hero: image(imgDir, imgUrl, course.images.hero, where),
       card: image(imgDir, imgUrl, course.images.card, where),
@@ -166,6 +173,13 @@ for (const slug of readdirSync(COURSES_DIR).sort()) {
   });
 }
 courses.sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'sk'));
+// Cross links between courses (audience.link.course = slug). A link to a missing or draft course is left out.
+for (const c of courses) {
+  const link = c.audience?.link;
+  if (!link) continue;
+  const target = courses.find((t) => t.slug === link.course);
+  c.audience = { ...c.audience, link: target ? { ...link, href: target.path } : null };
+}
 for (const slug of Object.keys(config.courses || {})) {
   if (!existsSync(join(COURSES_DIR, slug, 'course.mjs'))) {
     warnings.push(`config.mjs has settings for "${slug}" but content/courses/${slug}/course.mjs does not exist.`);
@@ -241,6 +255,8 @@ writePage(
 // Course pages
 for (const c of courses) {
   cpSync(c.srcImgDir, join(DIST, c.slug, 'img'), { recursive: true });
+  const mediaDir = join(COURSES_DIR, c.slug, 'media');
+  if (existsSync(mediaDir)) cpSync(mediaDir, join(DIST, c.slug, 'media'), { recursive: true });
   const courseLd = {
     '@context': 'https://schema.org',
     '@type': 'Course',

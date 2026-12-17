@@ -123,6 +123,8 @@ export default {
       'Pre všetkých, ktorí chcú mať na Vianoce na stole vlastné medovníky alebo nimi obdarovať blízkych.',
       'Pre každého, kto sa chce učiť doma, vlastným tempom a bez stresu.',
     ],
+    // Cross link, shown only while that course is published.
+    link: { course: 'vitraz-na-medovniku', text: 'Už zdobiť viete? Skúste kurz Vitráž na medovníku' },
   },
 
   needs: {

@@ -63,6 +63,23 @@
     });
   });
 
+  // 1b. Self-hosted teaser (MP4 on this site): swap the poster for a <video> on click.
+  document.querySelectorAll('.video__play[data-video]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var video = document.createElement('video');
+      video.src = link.getAttribute('data-video');
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('aria-label', link.getAttribute('aria-label') || 'Video');
+      link.parentNode.replaceChild(video, link);
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  });
+
   // 2. Sticky buy bar on phones: visible only while neither the hero buy
   //    button nor the final call to action is on screen.
   var bar = document.querySelector('[data-buybar]');

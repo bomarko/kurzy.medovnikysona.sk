@@ -305,6 +305,7 @@ export function coursePage({ config, course: c }) {
   </div>
 </section>
 
+${c.lessons ? lessonsSection(c.lessons) : ''}
 <section class="section" aria-labelledby="vytvorite-title">
   <div class="container">
     ${heading(c.make, { id: 'vytvorite-title' })}
@@ -322,6 +323,7 @@ export function coursePage({ config, course: c }) {
     <ul class="checklist">
       ${join(c.audience.points, (p) => `<li>${esc(p)}</li>`)}
     </ul>
+    ${c.audience.link ? `<p class="audience__link"><a class="link-arrow" href="${attr(c.audience.link.href)}">${esc(c.audience.link.text)}</a></p>` : ''}
   </div>
 </section>
 
@@ -365,11 +367,40 @@ export function coursePage({ config, course: c }) {
 </div>`;
 }
 
+// Optional lesson list grouped by module, each lesson expandable (same look as the FAQ).
+function lessonsSection(l) {
+  let n = 0;
+  return `<section class="section" aria-labelledby="lekcie-title">
+  <div class="container container--narrow">
+    ${heading(l, { id: 'lekcie-title' })}
+    ${l.text ? `<p class="lead">${esc(l.text)}</p>` : ''}
+    ${join(l.modules, (m) => `<div class="lessons__module">
+      ${m.title ? `<h3 class="lessons__title">${esc(m.title)}</h3>` : ''}
+      <div class="faq lessons">
+        ${join(m.items, (it) => {
+          n += 1;
+          return `<details><summary><span class="lessons__num">${n}.</span> ${esc(it.title)} <span class="lessons__len">${esc(it.length)}</span></summary><p>${esc(it.text)}</p></details>`;
+        })}
+      </div>
+    </div>`)}
+  </div>
+</section>`;
+}
+
 function videoEmbed(c) {
   const v = c.videoConfig;
   const poster = picture(c.img.poster, { alt: '', sizes: '(min-width: 860px) 800px, 100vw', className: 'video__poster' });
   if (!v.ready) {
     return `<div class="video video--soon">${poster}<p class="video__soon">Ukážka videa bude čoskoro</p></div>`;
+  }
+  const playIcon = `<span class="video__icon" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M0 24a24 24 0 0 1 24-24h20a24 24 0 0 1 0 48H24A24 24 0 0 1 0 24z" fill="#242424" fill-opacity=".85"/><path d="M28 15l17 9-17 9z" fill="#fff"/></svg></span>`;
+  if (v.file) {
+    return `<div class="video${v.vertical ? ' video--vertical' : ''}">
+  <a class="video__play" href="${attr(v.src)}" data-video="${attr(v.src)}" aria-label="Prehrať ukážku z kurzu ${attr(c.title)}">
+    ${poster}
+    ${playIcon}
+  </a>
+</div>`;
   }
   return `<div class="video${v.vertical ? ' video--vertical' : ''}">
   <a class="video__play" href="${attr(v.watchUrl)}" data-embed="${attr(v.embedUrl)}" aria-label="Prehrať ukážku z kurzu ${attr(c.title)}">

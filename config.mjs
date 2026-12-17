@@ -85,5 +85,14 @@ export default {
       // Course length as shown on the course page and the homepage card.
       length: '12 video lekcií, spolu 1\u00a0h\u00a037\u00a0min', // \u00a0 = non-breaking space
     },
+
+    'vitraz-na-medovniku': {
+      checkoutUrl: 'https://kurz.medovnikysona.sk/vitraz-na-medovniku',
+      priceEur: 75,
+      priceBeforeEur: null,
+      // provider 'file': self-hosted MP4 in content/courses/vitraz-na-medovniku/media/ (no YouTube needed).
+      video: { provider: 'file', file: 'ukazka.mp4', vertical: true },
+      length: '16 video lekcií, spolu 2\u00a0h\u00a043\u00a0min',
+    },
   },
 };
